@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案例与标杆库 · 索引</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#0f172a;line-height:1.6;font-size:15px;min-height:100vh}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 28px 80px}
+
+  header{margin-bottom:24px}
+  header h1{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+  header .sub{color:#64748b;font-size:14px;line-height:1.7}
+
+  /* 3 个数据源 tab */
+  .source-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;background:#fff;padding:6px;border-radius:50px;border:1px solid #e2e8f0;width:fit-content}
+  .src-tab{padding:9px 18px;background:transparent;border:none;border-radius:50px;cursor:pointer;font-size:13.5px;font-weight:600;color:#64748b;transition:all .2s;font-family:inherit;display:flex;align-items:center;gap:6px}
+  .src-tab:hover{color:#0f172a}
+  .src-tab.active{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;box-shadow:0 2px 8px rgba(30,58,138,.25)}
+  .src-tab .cnt{font-size:11px;opacity:.75;padding:1px 6px;background:rgba(255,255,255,.25);border-radius:10px}
+  .src-tab:not(.active) .cnt{background:#f1f5f9}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:14px;padding:18px 22px;color:#fff}
+  .stats .s .label{font-size:11px;letter-spacing:1.2px;opacity:.82;text-transform:uppercase}
+  .stats .s .val{font-size:22px;font-weight:800;margin-top:2px}
+
+  .filter-bar{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+  .filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .filter-row .label{font-size:11.5px;color:#64748b;letter-spacing:.5px;min-width:52px;font-weight:600}
+  .chip{padding:5px 12px;border-radius:20px;font-size:12.5px;background:#f1f5f9;border:1px solid #e2e8f0;cursor:pointer;color:#475569;transition:all .15s;font-family:inherit}
+  .chip:hover{border-color:#3b82f6;color:#1e3a8a}
+  .chip.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+  .search{flex:1;min-width:180px;padding:7px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13.5px;font-family:inherit;background:#fafbfc}
+  .search:focus{outline:none;border-color:#3b82f6;background:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .card{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid #e2e8f0;position:relative;transition:all .18s;display:flex;flex-direction:column;gap:10px}
+  .card:hover{border-color:#3b82f6;box-shadow:0 4px 18px rgba(59,130,246,.08);transform:translateY(-1px)}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card .name{font-size:15.5px;font-weight:700;color:#0f172a;line-height:1.35;flex:1}
+  .card .role-badge{font-size:10px;letter-spacing:.8px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .card .role-badge.own{background:#d1fae5;color:#047857}
+  .card .role-badge.team{background:#dbeafe;color:#1e40af}
+  .card .role-badge.ext{background:#f3e8ff;color:#6b21a8}
+
+  .card .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500}
+  .tag.ind{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc}
+  .tag.pain{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+  .tag.dur{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+
+  .card .solution{font-size:13px;color:#334155;padding:8px 10px;background:#f8fafc;border-radius:6px;border-left:3px solid #3b82f6;line-height:1.55}
+  .card .outcome{font-size:12.5px;color:#0f172a;line-height:1.55;background:#fef9c3;padding:7px 10px;border-radius:6px;border-left:3px solid #eab308}
+  .card .outcome::before{content:"📈 "}
+  .card .outcome.text::before{content:"💬 "}
+  .card .when{font-size:12px;color:#64748b;padding-top:8px;border-top:1px dashed #e2e8f0;line-height:1.55}
+  .card .source{font-size:10.5px;color:#94a3b8;padding-top:4px;font-style:italic}
+  .card .source::before{content:"📎 "}
+
+  /* 跳转卡(Skill 库) */
+  .skill-link-hero{background:linear-gradient(135deg,#065f46,#10b981);border-radius:16px;padding:24px 28px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:22px;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(16,185,129,.25)}
+  .skill-link-hero:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(16,185,129,.35)}
+  .skill-link-hero .emo{font-size:48px;flex-shrink:0}
+  .skill-link-hero h3{font-size:18px;font-weight:700;margin-bottom:5px}
+  .skill-link-hero p{font-size:13px;opacity:.95;line-height:1.65}
+  .skill-link-hero .arrow{margin-left:auto;font-size:24px;opacity:.7}
+
+  .empty{background:#fff;border:2px dashed #cbd5e1;border-radius:16px;padding:40px 30px;text-align:center}
+  .empty .emo{font-size:48px;margin-bottom:14px;display:block}
+  .empty h3{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:8px}
+  .empty p{color:#64748b;font-size:14px;line-height:1.75;max-width:520px;margin:0 auto 18px}
+  .empty .steps{background:#f8fafc;border-radius:10px;padding:16px 20px;text-align:left;max-width:580px;margin:0 auto;border:1px solid #e2e8f0}
+  .empty .steps ol{padding-left:22px}
+  .empty .steps li{padding:5px 0;font-size:13.5px;color:#334155;line-height:1.65}
+  .empty .steps li strong{color:#1e3a8a}
+
+  .no-match{text-align:center;color:#94a3b8;padding:50px 20px;font-size:14px}
+  footer{text-align:center;color:#94a3b8;font-size:11.5px;margin-top:40px;padding-top:18px;border-top:1px solid #e2e8f0;line-height:1.75}
+  footer code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:11px}
+
+  @media (max-width:640px){
+    .wrap{padding:22px 16px 60px}
+    .grid{grid-template-columns:1fr}
+    .skill-link-hero{flex-direction:column;text-align:center;gap:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>📚 案例与标杆库 · 索引</h1>
+    <div class="sub">客户洽谈中讲案例的"弹药库"。三类数据源:<strong>自家素材</strong>(包装脱敏后)、<strong>外部公开标杆</strong>(可核实)、<strong>WebSearch 实时查</strong>(现场问到冷门行业时)。会前过一遍最相关的 3-5 个,现场就能信手拈来。</div>
+  </header>
+
+  <a href="#" class="skill-link-hero" onclick="alert('Skill 库对接:把你们近百个可展示的 Skill 列表文件/路径告诉我,我可以做一个跳转对接。目前这个按钮占位。');return false">
+    <span class="emo">🛠️</span>
+    <div>
+      <h3>打开 Skill 库(近百个可展示 Skill)</h3>
+      <p>客户感兴趣的方向 → 直接翻 Skill 库找具体能交付的工具。案例讲完,紧接着给 Skill 兜底 = 落地感拉满。</p>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <div class="source-tabs">
+    <button class="src-tab active" data-src="all">🌐 全部<span class="cnt" id="cnt-all">0</span></button>
+    <button class="src-tab" data-src="own">🏠 自家素材<span class="cnt" id="cnt-own">0</span></button>
+    <button class="src-tab" data-src="team">👥 团队案例<span class="cnt" id="cnt-team">0</span></button>
+    <button class="src-tab" data-src="ext">🌟 外部标杆<span class="cnt" id="cnt-ext">0</span></button>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="s"><div class="label">总数</div><div class="val" id="stat-total">0</div></div>
+    <div class="s"><div class="label">覆盖行业</div><div class="val" id="stat-ind">0</div></div>
+    <div class="s"><div class="label">痛点类型</div><div class="val" id="stat-pain">0</div></div>
+    <div class="s"><div class="label">可讲 30 秒</div><div class="val" id="stat-30s">0</div></div>
+  </div>
+
+  <div class="filter-bar" id="filter-bar">
+    <div class="filter-row"><div class="label">行业</div><div id="f-ind"></div></div>
+    <div class="filter-row"><div class="label">痛点</div><div id="f-pain"></div></div>
+    <div class="filter-row"><div class="label">时长</div><div id="f-dur"></div></div>
+    <div class="filter-row"><div class="label">搜索</div><input class="search" id="search" placeholder="搜案例名 / 行业 / 痛点 / 方案关键词..."></div>
+  </div>
+
+  <div id="container"></div>
+
+  <footer>
+    案例位置:<code>agent_output/案例与标杆库/自家素材/</code> + <code>外部标杆/</code><br>
+    每个案例一个 .md 文件 · 格式见 <code>assets/案例卡片模板.md</code><br>
+    ⚠️ 本索引不自动读取 md 文件,新增案例后请让 AI 帮你把 CASES 数组更新一下(或 AI 会在阶段 1 自动扫)
+  </footer>
+</div>
+
+<script>
+  const CASES = [
+    // === 外部标杆 · 10 个预置 ===
+    {slug:"feishu-ai",name:"字节飞书智能伙伴 · 办公场景 AI 助手",role:"ext",industry:["互联网平台","SaaS","办公协作"],pain_type:["办公提效","表格信息处理","知识库问答","会议纪要"],solution:"飞书智能伙伴(Lark AI)— 协作工具内嵌对话式 AI",outcome:"覆盖飞书上百万企业,字节内部员工文档/会议/表格类重复操作时间大幅下降",outcome_type:"text",duration_ok:"2min",when_to_use:["客户用飞书/企微/钉钉","客户担心学新系统","展示大厂协作 AI 化"],source:"字节火山引擎 / 飞书官方(2024)"},
+    {slug:"klarna",name:"Klarna · AI 客服替代 700 人工作量",role:"ext",industry:["金融科技","电商","跨境支付"],pain_type:["客服成本","多语言客服","售后处理","客服一致性"],solution:"OpenAI 驱动 AI 客服,处理退款/争议/订单/支付",outcome:"上线 1 个月处理 230 万次对话 = 700 全职客服,CSAT 与人工持平,年省约 4000 万美元",outcome_type:"text",duration_ok:"2min",when_to_use:["客户抱怨客服人力高","电商/零售有大量售前售后","反驳 AI 客服不专业"],source:"Klarna 官方(2024-02)"},
+    {slug:"anker",name:"安克创新 · 跨境电商 AI 全流程落地(组织转型标杆)",role:"ext",industry:["跨境电商","消费电子","品牌出海"],pain_type:["跨境运营效率","内容生产","竞品监控","组织 AI 转型"],solution:"自研工作台+外部团队+员工手搓+激励+知识库+季度比武+开放上下游",outcome:"中国跨境电商 AI 全流程落地标杆,5 步走路径清晰,被《晚点》等深度报道",outcome_type:"text",duration_ok:"5min",when_to_use:["客户想做组织级 AI","跨境/消费品/品牌型","成果页 3min 填充期讲"],source:"《晚点》专访阳萌(2024)"},
+    {slug:"copilot",name:"GitHub Copilot · 研发提效工具标杆",role:"ext",industry:["软件研发","互联网","科技","任何有研发团队"],pain_type:["研发提效","代码编写重复","文档","单元测试"],solution:"IDE 内嵌 AI 编程助手,补全代码/生成测试/解释代码",outcome:"开发者完成任务快 55%,代码接受率 30%,软件研发 AI 化事实标准",outcome_type:"text",duration_ok:"30s",when_to_use:["客户有研发团队","招程序员难/贵","软件/SaaS/互联网"],source:"GitHub 官方研究(2022-2024)"},
+    {slug:"shopify",name:"Shopify Sidekick · 电商店主 AI 助手",role:"ext",industry:["电商","零售","品牌","SaaS 服务商"],pain_type:["电商运营","商品上架","数据分析","店铺装修"],solution:"Shopify 后台对话式 AI,改主题/改价/分析订单/写商品描述/出活动方案",outcome:"2023 发布 2024 全量,电商 SaaS AI 化代表,显著降低小店主运营门槛",outcome_type:"text",duration_ok:"2min",when_to_use:["做电商的客户","抱怨员工离职电商停摆","SaaS 服务商"],source:"Shopify 官方(2023)"},
+    {slug:"yum-china",name:"百胜中国 · KFC/必胜客门店 AI 运营",role:"ext",industry:["连锁餐饮","零售连锁","快消","加盟连锁"],pain_type:["门店标准化","选品选址","客流预测","员工排班","库存管理"],solution:"自研 AI 中台覆盖选址/选品/库存/排班/外卖调度",outcome:"上万门店,选址准确率提升/食材损耗降低/排班优化,连锁门店+AI 代表",outcome_type:"text",duration_ok:"2min",when_to_use:["连锁加盟扩张","单店品质不稳定","想了解门店标准化+AI"],source:"百胜中国财报(2024)"},
+    {slug:"miaoya",name:"妙鸭相机 · AI 内容生成变现标杆",role:"ext",industry:["内容生成","消费级 AI","自媒体","图像 AI"],pain_type:["内容生产成本","人工拍摄耗时","AI 变现路径","小团队做产品"],solution:"AI 生图做艺术写真,9.9 元/组,上传 20 张生成多风格",outcome:"阿里达摩院孵化,72 小时登顶 App Store 摄影榜,AI toC 爆款变现典型",outcome_type:"text",duration_ok:"2min",when_to_use:["图片/视频内容业务","AI toC 启发","婚纱/美业/自媒体"],source:"达摩院 / 36kr / 虎嗅(2023)"},
+    {slug:"jasper",name:"Jasper AI · 营销文案独角兽",role:"ext",industry:["营销","内容生成","自媒体","广告代理"],pain_type:["营销文案","多平台分发","品牌调性","小团队扩大产能"],solution:"AI 写作平台,50+ 营销模板,支持品牌语调训练",outcome:"2022 估值 15 亿美元,百人团队服务 10 万企业,AI 营销 SaaS 标杆",outcome_type:"text",duration_ok:"30s",when_to_use:["营销/自媒体/广告/品牌","反驳 ChatGPT 不懂行业","AI 工具估值故事"],source:"TechCrunch / Forbes(2022-2023)"},
+    {slug:"morgan",name:"摩根士丹利 · 内部知识库 AI 问答",role:"ext",industry:["金融","专业服务","财富管理","咨询"],pain_type:["内部知识库问答","专业文档检索","新员工上手慢","专家复制"],solution:"GPT-4 驱动内部助手,覆盖 10 万份财富管理研报",outcome:"2023-03 上线服务 16000 顾问,让新员工 D1 就能像资深员工答客户",outcome_type:"text",duration_ok:"2min",when_to_use:["内部文档多","金融/咨询/律所/医疗","新员工培训成本高"],source:"Morgan Stanley 官方(2023-03)"},
+    {slug:"coze",name:"扣子 Coze + 豆包 · 零代码搭 AI 工具",role:"ext",industry:["通用工具","零代码","非技术团队"],pain_type:["没有开发团队","AI 工具定制","员工自搭","试错成本"],solution:"可视化拖拽搭 AI Bot + 知识库,发布到飞书/豆包/公众号",outcome:"2024 中国非技术团队搭 AI 应用事实标准,业务人员 1 小时搞定",outcome_type:"text",duration_ok:"30s",when_to_use:["客户说没技术团队","定制 AI 预算焦虑","字节生态客户"],source:"字节扣子官方(2024)"},
+    {slug:"character",name:"Character.AI / Replika · AI 陪伴类爆款",role:"ext",industry:["AI toC","情感陪伴","内容娱乐","教育"],pain_type:["用户留存","情感连接","个性化互动","24/7 响应"],solution:"自定义 AI 角色对话 / AI 虚拟朋友陪伴",outcome:"Character.AI 月活数千万,日均时长超 2h 高于 ChatGPT,AI toC 留存标杆",outcome_type:"text",duration_ok:"30s",when_to_use:["toC 消费品/教育/娱乐","关心用户留存","做会员订阅制产品"],source:"Similarweb / 官方数据"},
+    {slug:"meituan",name:"美团 / 阿里 · 智能客服大规模落地",role:"ext",industry:["互联网平台","电商","本地生活","大规模服务"],pain_type:["海量客服","高峰期应对","多场景分流","客服成本"],solution:"美团智能客服 / 阿里小蜜,覆盖售前/售后/骑手异常/商家纠纷",outcome:"美团骑手异常 90%+ AI 先处理,阿里小蜜日均千万对话,国内客服 AI 化代表",outcome_type:"text",duration_ok:"30s",when_to_use:["平台型业务","规模大人工不可行","反驳 AI 客服不靠谱"],source:"历年财报 / 行业报道"},
+    // === 自家素材 · 1 个示例 ===
+    {slug:"self-paint",name:"某改造翻新涂料品牌 · 加盟店设计自动化诊断",role:"team",industry:["涂料","建材","改造翻新","连锁加盟"],pain_type:["重复设计出图","标准化交付","加盟店扩张","工时黑洞","内容生产"],solution:"建议做效果图→施工图自动生成 Skill + 标准化素材库",outcome:"帮客户拆账:单店出图数天,扩张到数十上百家 = 一个全职员工全年工作量;AI 可压到小时级",outcome_type:"text",duration_ok:"2min",when_to_use:["连锁加盟扩张","重复出图/拍摄素材","建材/装修/家居/门店改造"],source:"内部沟通纪要脱敏(2026-04)"},
+  ];
+
+  const ROLE_LABEL = {own:"自家操盘", team:"团队案例", ext:"外部标杆"};
+  let activeSource = 'all';
+  let activeFilters = {industry:null, pain:null, dur:null, kw:''};
+
+  const container = document.getElementById('container');
+
+  function uniq(arr){return [...new Set(arr)];}
+
+  function filteredBase(){
+    if(activeSource === 'all') return CASES;
+    return CASES.filter(c=>c.role===activeSource);
+  }
+
+  function renderTabCounts(){
+    document.getElementById('cnt-all').textContent = CASES.length;
+    document.getElementById('cnt-own').textContent = CASES.filter(c=>c.role==='own').length;
+    document.getElementById('cnt-team').textContent = CASES.filter(c=>c.role==='team').length;
+    document.getElementById('cnt-ext').textContent = CASES.filter(c=>c.role==='ext').length;
+  }
+
+  function renderFilters(){
+    const base = filteredBase();
+    const allInd = uniq(base.flatMap(c=>c.industry||[]));
+    const allPain = uniq(base.flatMap(c=>c.pain_type||[]));
+    const allDur = uniq(base.map(c=>c.duration_ok).filter(Boolean));
+    const mk = (arr, key) => arr.map(v=>`<span class="chip" data-key="${key}" data-val="${v}">${v}</span>`).join('');
+    document.getElementById('f-ind').innerHTML = `<span class="chip active" data-key="industry" data-val="">全部</span>` + mk(allInd,'industry');
+    document.getElementById('f-pain').innerHTML = `<span class="chip active" data-key="pain" data-val="">全部</span>` + mk(allPain,'pain');
+    document.getElementById('f-dur').innerHTML = `<span class="chip active" data-key="dur" data-val="">全部</span>` + mk(allDur,'dur');
+    document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+      const k = c.dataset.key, v = c.dataset.val;
+      document.querySelectorAll(`.chip[data-key="${k}"]`).forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      activeFilters[k] = v || null;
+      renderCards();
+    }));
+  }
+
+  function matchCase(c){
+    if(activeFilters.industry && !(c.industry||[]).includes(activeFilters.industry)) return false;
+    if(activeFilters.pain && !(c.pain_type||[]).includes(activeFilters.pain)) return false;
+    if(activeFilters.dur && c.duration_ok !== activeFilters.dur) return false;
+    if(activeFilters.kw){
+      const hay = [c.name, (c.industry||[]).join(' '), (c.pain_type||[]).join(' '), c.solution, c.outcome].join(' ').toLowerCase();
+      if(!hay.includes(activeFilters.kw)) return false;
+    }
+    return true;
+  }
+
+  function renderCards(){
+    const list = filteredBase().filter(matchCase);
+    if(list.length === 0){
+      container.innerHTML = `<div class="no-match">🔍 没有匹配的案例,试试调整筛选</div>`;
+      return;
+    }
+    container.innerHTML = `<div class="grid">${list.map(cardHTML).join('')}</div>`;
+  }
+
+  function cardHTML(c){
+    const role = c.role || 'team';
+    const roleLabel = ROLE_LABEL[role] || role;
+    const indTags = (c.industry||[]).slice(0,3).map(t=>`<span class="tag ind">${t}</span>`).join('');
+    const painTags = (c.pain_type||[]).slice(0,3).map(t=>`<span class="tag pain">${t}</span>`).join('');
+    const durTag = c.duration_ok ? `<span class="tag dur">⏱ ${c.duration_ok}</span>` : '';
+    const outcomeClass = c.outcome_type === 'text' ? 'text' : '';
+    const whenList = (c.when_to_use||[]).slice(0,2).map(w=>`• ${w}`).join('<br>');
+    const source = c.source ? `<div class="source">${c.source}</div>` : '';
+    return `
+      <div class="card">
+        <div class="top">
+          <div class="name">${c.name}</div>
+          <span class="role-badge ${role}">${roleLabel}</span>
+        </div>
+        <div class="tags">${indTags}${painTags}${durTag}</div>
+        <div class="solution"><strong>方案:</strong>${c.solution||'-'}</div>
+        <div class="outcome ${outcomeClass}">${c.outcome||'-'}</div>
+        ${whenList ? `<div class="when"><strong>适用时机:</strong><br>${whenList}</div>` : ''}
+        ${source}
+      </div>`;
+  }
+
+  function renderStats(){
+    const base = filteredBase();
+    document.getElementById('stat-total').textContent = base.length;
+    document.getElementById('stat-ind').textContent = uniq(base.flatMap(c=>c.industry||[])).length;
+    document.getElementById('stat-pain').textContent = uniq(base.flatMap(c=>c.pain_type||[])).length;
+    document.getElementById('stat-30s').textContent = base.filter(c=>c.duration_ok==='30s').length;
+  }
+
+  document.querySelectorAll('.src-tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.src-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    activeSource = t.dataset.src;
+    activeFilters = {industry:null, pain:null, dur:null, kw:''};
+    document.getElementById('search').value = '';
+    renderFilters();
+    renderStats();
+    renderCards();
+  }));
+
+  document.getElementById('search').addEventListener('input', e=>{
+    activeFilters.kw = e.target.value.toLowerCase();
+    renderCards();
+  });
+
+  renderTabCounts();
+  renderFilters();
+  renderStats();
+  renderCards();
+</script>
+</body>
+</html>

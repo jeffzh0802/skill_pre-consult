@@ -1,0 +1,204 @@
+<!--
+成果网页参考模板
+- 此文件供 Skill 阶段 4 参考视觉风格和结构
+- 实际生成时用客户具体内容填充,SVG 矩阵图按客户位置调整
+- 必须离线可看(不引用任何外部资源)
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{客户公司}} — AI 落地诊断</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f8fa;color:#1a1a1a;line-height:1.7;padding:0;font-size:15px}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 24px 80px}
+  .meta-bar{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(30,58,138,.15)}
+  .meta-bar .item{font-size:13px;opacity:.95}
+  .meta-bar .item strong{font-size:18px;display:block;font-weight:600}
+  h1{font-size:32px;font-weight:700;margin-bottom:8px;letter-spacing:-.5px}
+  .subtitle{color:#6b7280;font-size:14px;margin-bottom:32px}
+  section{background:#fff;border-radius:16px;padding:32px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  section h2{font-size:20px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:500;letter-spacing:.5px}
+  .tag-asis{background:#fef3c7;color:#92400e}
+  .tag-tobe{background:#d1fae5;color:#065f46}
+  .tag-step{background:#dbeafe;color:#1e3a8a}
+  .quote{background:#f3f4f6;border-left:3px solid #9ca3af;padding:10px 16px;margin:8px 0;font-style:italic;color:#4b5563;font-size:14px}
+  .pain-list li{margin-bottom:14px;padding-left:8px}
+  .pain-list .pain-title{font-weight:600;color:#dc2626;margin-bottom:4px}
+  .num-highlight{font-size:28px;font-weight:700;color:#1e3a8a;display:inline-block;margin:0 4px}
+  .matrix-wrap{margin:24px 0;display:flex;justify-content:center}
+  .matrix-explain{margin-top:16px;padding:16px;background:#eff6ff;border-radius:8px;color:#1e3a8a;font-size:14px}
+  .matrix-explain strong{font-weight:600}
+  .recommend-card{border:2px solid #10b981;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:12px;padding:24px;margin-top:16px}
+  .recommend-card .skill-name{font-size:22px;font-weight:700;color:#065f46;margin-bottom:8px}
+  .recommend-card .skill-desc{color:#047857;margin-bottom:16px}
+  .recommend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px}
+  .recommend-grid .cell{background:#fff;border-radius:8px;padding:14px}
+  .recommend-grid .cell .label{font-size:12px;color:#6b7280;margin-bottom:4px}
+  .recommend-grid .cell .val{font-size:15px;font-weight:600;color:#065f46}
+  footer{text-align:center;color:#9ca3af;font-size:13px;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 顶部元数据条:哇塞时刻 -->
+  <div class="meta-bar">
+    <div class="item"><strong>{{X}} 分钟</strong>对话已分析</div>
+    <div class="item"><strong>{{X}}</strong>个关键事实提取</div>
+    <div class="item"><strong>{{X}}</strong>个具体场景识别</div>
+    <div class="item"><strong>{{X}} 秒</strong>AI 完成诊断</div>
+  </div>
+
+  <h1>{{客户公司}} · AI 落地诊断</h1>
+  <p class="subtitle">基于 {{日期}} 现场对话生成 · 由 {{顾问名}} 提供</p>
+
+  <!-- as-is -->
+  <section>
+    <h2><span class="tag tag-asis">现状</span> 您当前所处的位置</h2>
+    <p style="font-size:18px;margin-bottom:16px;font-weight:500">{{一句话定义客户当前位置}}</p>
+    <p style="margin-bottom:20px;color:#374151">{{业务现状摘要,2-3 句话,基于纪要}}</p>
+
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:12px">当前最痛的几件事</h3>
+    <ul class="pain-list">
+      <li>
+        <div class="pain-title">{{痛点 1 标题}}</div>
+        <div>{{描述}}</div>
+        <div class="quote">"{{客户原话}}"</div>
+      </li>
+      <li>
+        <div class="pain-title">{{痛点 2 标题}}</div>
+        <div>{{描述}}</div>
+        <div class="quote">"{{客户原话}}"</div>
+      </li>
+      <li>
+        <div class="pain-title">{{痛点 3 标题}}</div>
+        <div>{{描述}}</div>
+        <div class="quote">"{{客户原话}}"</div>
+      </li>
+    </ul>
+
+    <h3 style="font-size:16px;font-weight:600;margin:24px 0 12px">这些痛点目前的代价</h3>
+    <p style="color:#374151">人力投入<span class="num-highlight">{{X}}</span>人,年成本约<span class="num-highlight">{{X}}</span>万,每月<span class="num-highlight">{{X}}</span>次{{出错/漏单/返工}}……</p>
+  </section>
+
+  <!-- 投入回报矩阵 -->
+  <section>
+    <h2>AI 投入回报矩阵</h2>
+    <p style="margin-bottom:16px;color:#6b7280">这张图帮您看清:相同投入,不同切入点的回报差异。</p>
+
+    <div class="matrix-wrap">
+      <svg width="560" height="480" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- 坐标轴 -->
+        <line x1="80" y1="40" x2="80" y2="400" stroke="#9ca3af" stroke-width="2"/>
+        <line x1="80" y1="400" x2="520" y2="400" stroke="#9ca3af" stroke-width="2"/>
+        <!-- 轴标签 -->
+        <text x="80" y="30" text-anchor="middle" font-size="13" fill="#374151" font-weight="600">收益 ↑</text>
+        <text x="40" y="60" font-size="11" fill="#6b7280">增长曲线</text>
+        <text x="40" y="395" font-size="11" fill="#6b7280">降本节流</text>
+        <text x="540" y="395" font-size="13" fill="#374151" font-weight="600" text-anchor="end">门槛 →</text>
+        <text x="100" y="425" font-size="11" fill="#6b7280">轻 / 单 Skill</text>
+        <text x="500" y="425" font-size="11" fill="#6b7280" text-anchor="end">重 / 系统重构</text>
+        <!-- 中线 -->
+        <line x1="300" y1="40" x2="300" y2="400" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="80" y1="220" x2="520" y2="220" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- 四象限填色 -->
+        <rect x="80" y="40" width="220" height="180" fill="#ecfdf5" opacity="0.5"/>
+        <rect x="300" y="40" width="220" height="180" fill="#eff6ff" opacity="0.4"/>
+        <rect x="80" y="220" width="220" height="180" fill="#fef3c7" opacity="0.3"/>
+        <rect x="300" y="220" width="220" height="180" fill="#f3f4f6" opacity="0.5"/>
+        <!-- 象限标题 -->
+        <text x="190" y="80" text-anchor="middle" font-size="14" fill="#065f46" font-weight="700">⭐ 增长起步点</text>
+        <text x="190" y="100" text-anchor="middle" font-size="11" fill="#047857">最佳切入</text>
+        <text x="410" y="80" text-anchor="middle" font-size="14" fill="#1e3a8a" font-weight="600">第二曲线</text>
+        <text x="410" y="100" text-anchor="middle" font-size="11" fill="#3b82f6">终局愿景</text>
+        <text x="190" y="270" text-anchor="middle" font-size="14" fill="#92400e" font-weight="600">省钱小试</text>
+        <text x="190" y="290" text-anchor="middle" font-size="11" fill="#b45309">保守起步</text>
+        <text x="410" y="270" text-anchor="middle" font-size="14" fill="#374151" font-weight="600">全面降本</text>
+        <text x="410" y="290" text-anchor="middle" font-size="11" fill="#6b7280">规模化</text>
+        <!-- 客户当前位置(红点) -->
+        <circle cx="{{X 坐标}}" cy="{{Y 坐标}}" r="9" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="{{X+12}}" y="{{Y+5}}" font-size="12" fill="#dc2626" font-weight="600">您在这里</text>
+        <!-- 建议切入点(绿星) -->
+        <circle cx="190" cy="130" r="11" fill="#10b981" stroke="#fff" stroke-width="2"/>
+        <text x="190" y="135" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">★</text>
+        <text x="205" y="155" font-size="12" fill="#065f46" font-weight="600">建议切入</text>
+        <!-- 箭头 -->
+        <line x1="{{X 坐标}}" y1="{{Y 坐标}}" x2="190" y2="135" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#10b981"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="matrix-explain">
+      <strong>怎么读这张图:</strong>
+      您现在在 {{象限}}, 距离 ⭐ <strong>增长起步点</strong> 只差一步——**门槛差不多,但回报性质完全不同**。同样投入做一个 Skill:
+      <ul style="margin:8px 0 0 20px">
+        <li>留在原地:只省钱</li>
+        <li>跨到 ⭐:省钱 + 跑通后能产品化卖给同行</li>
+      </ul>
+      您所在的行业,⭐ 这个位置同行还没人占。
+    </div>
+  </section>
+
+  <!-- to-be -->
+  <section>
+    <h2><span class="tag tag-tobe">未来</span> 半年后可能的画面</h2>
+
+    <div style="margin-bottom:20px">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:8px;color:#065f46">解决了什么</h3>
+      <ul style="margin-left:20px;color:#374151">
+        <li>{{对应 as-is 痛点 1 的解决}}</li>
+        <li>{{对应痛点 2 的解决}}</li>
+        <li>{{对应痛点 3 的解决}}</li>
+      </ul>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:8px;color:#065f46">省下了什么</h3>
+      <p style="color:#374151">人力从 <span class="num-highlight">{{X}}</span> 减到 <span class="num-highlight">{{X}}</span> 人,一年节省 <span class="num-highlight">{{X}}</span> 万直接成本</p>
+    </div>
+
+    <div>
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:8px;color:#065f46">可能开出的新增长</h3>
+      <ul style="margin-left:20px;color:#374151">
+        <li>{{新营收点 1,基于产品化思路}}</li>
+        <li>{{新营收点 2}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第一步建议 -->
+  <section>
+    <h2><span class="tag tag-step">第一步</span> 建议从这里开始</h2>
+
+    <div class="recommend-card">
+      <div class="skill-name">⭐ {{推荐 Skill 名}}</div>
+      <div class="skill-desc">{{一句话定义}}</div>
+
+      <div class="recommend-grid">
+        <div class="cell"><div class="label">解决的具体痛点</div><div class="val">{{对应 as-is 哪一条}}</div></div>
+        <div class="cell"><div class="label">预估投入</div><div class="val">{{X}} 万</div></div>
+        <div class="cell"><div class="label">预期产出</div><div class="val">{{具体到岗位/数字}}</div></div>
+        <div class="cell"><div class="label">交付周期</div><div class="val">{{X}} 周</div></div>
+      </div>
+
+      <div style="margin-top:18px;padding-top:18px;border-top:1px solid #a7f3d0;color:#047857;font-size:14px">
+        <strong>跑通后能扩展到哪里:</strong>{{一段话,留下 B 线伏笔}}
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    {{顾问名}} · {{联系方式}} · {{日期}}
+  </footer>
+
+</div>
+</body>
+</html>

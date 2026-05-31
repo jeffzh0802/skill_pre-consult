@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{客户名}} · 会议纪要 · {{日期}}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#1a1a1a;line-height:1.7;font-size:15px}
+
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+  aside{background:#0f172a;color:#cbd5e1;padding:28px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside .brand{padding:0 24px 22px;border-bottom:1px solid #1e293b;margin-bottom:18px}
+  aside .brand h2{color:#fff;font-size:16px;font-weight:600;margin-bottom:4px}
+  aside .brand .sub{font-size:11px;color:#64748b;letter-spacing:1px}
+  aside .nav-item{display:flex;align-items:center;gap:10px;padding:11px 24px;font-size:13.5px;color:#94a3b8;cursor:pointer;border-left:3px solid transparent;transition:all .15s ease;text-decoration:none}
+  aside .nav-item:hover{background:#1e293b;color:#fff}
+  aside .nav-item.active{background:#1e293b;color:#fff;border-left-color:#3b82f6}
+  aside .nav-item .ico{width:18px;text-align:center;font-size:14px}
+  aside .nav-item .num{margin-left:auto;font-size:11px;color:#475569;background:#1e293b;padding:2px 7px;border-radius:10px}
+  aside .nav-item.active .num{background:#3b82f6;color:#fff}
+
+  main{padding:32px 56px 80px;max-width:1100px}
+
+  .meta-bar{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:22px 28px;border-radius:14px;margin-bottom:32px;display:flex;flex-wrap:wrap;gap:24px;box-shadow:0 4px 20px rgba(30,58,138,.18)}
+  .meta-bar .item{flex:1;min-width:120px}
+  .meta-bar .label{font-size:11px;opacity:.85;letter-spacing:1.2px;text-transform:uppercase}
+  .meta-bar .val{font-size:24px;font-weight:700;display:block;margin-top:2px;letter-spacing:-.5px}
+
+  h1{font-size:30px;font-weight:700;margin-bottom:6px;letter-spacing:-.5px;color:#0f172a}
+  .subtitle{color:#64748b;font-size:14px;margin-bottom:32px}
+
+  section{margin-bottom:44px;scroll-margin-top:24px}
+  section .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #e2e8f0}
+  section .sec-head .sec-num{width:34px;height:34px;border-radius:10px;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+  section .sec-head h2{font-size:21px;font-weight:600;color:#0f172a;letter-spacing:-.3px}
+  section .sec-head .count{margin-left:auto;font-size:12px;color:#94a3b8;background:#f1f5f9;padding:4px 10px;border-radius:8px}
+
+  /* AI 事实块 */
+  .fact{background:#fff;border-left:4px solid #3b82f6;padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:10px;font-size:15px;color:#1e293b}
+  .fact strong{color:#0f172a;font-weight:600}
+
+  /* 客户原话 - 核心区 */
+  .quote{background:#fffbeb;border:1px solid #fde68a;padding:12px 16px;margin-top:10px;border-radius:8px;color:#78350f;font-size:14px;line-height:1.7;font-family:Georgia,"Songti SC","STSong",serif;font-style:italic;position:relative}
+  .quote::before{content:"\201C";font-size:36px;color:#fbbf24;position:absolute;left:6px;top:-2px;font-family:Georgia,serif;line-height:1}
+  .quote-inner{padding-left:22px;display:block}
+  .quote .who{font-style:normal;font-weight:600;color:#92400e;margin-right:8px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;background:#fcd34d;padding:1px 8px;border-radius:4px;display:inline-block;margin-bottom:4px}
+
+  /* 原话 - 小尺寸(卡片内) */
+  .quote-sm{background:#fffbeb;border:1px solid #fde68a;padding:8px 12px;margin-top:8px;border-radius:6px;color:#78350f;font-size:12.5px;line-height:1.6;font-family:Georgia,"Songti SC","STSong",serif;font-style:italic}
+  .quote-sm .who{font-style:normal;font-weight:600;color:#92400e;margin-right:6px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:11px;background:#fcd34d;padding:1px 6px;border-radius:3px;display:inline-block}
+
+  /* 对话组 - 老板问/顾问答 */
+  .dialog .quote{margin-top:8px}
+  .dialog .quote.reply{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;font-family:-apple-system,"PingFang SC",sans-serif;font-style:normal}
+  .dialog .quote.reply::before{color:#60a5fa}
+  .dialog .quote.reply .who{background:#93c5fd;color:#1e3a8a}
+
+  /* 标签 */
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:5px;font-size:11.5px;font-weight:500;letter-spacing:.3px}
+  .tag-biz{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+  .tag-tech{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+
+  /* 参会人卡片 - 加原话线索 */
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .person-card{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #e2e8f0}
+  .person-card .role-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-bottom:6px}
+  .person-card.client .role-badge{background:#fef3c7;color:#92400e}
+  .person-card.consultant .role-badge{background:#dbeafe;color:#1e40af}
+  .person-card .name{font-weight:600;font-size:15px;color:#0f172a;margin-bottom:4px}
+  .person-card .desc{font-size:12.5px;color:#64748b;line-height:1.5;margin-bottom:6px}
+
+  /* 业务现状卡 - 直接带原话 */
+  .biz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .biz-card{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #e2e8f0}
+  .biz-card .top{display:flex;gap:12px;align-items:flex-start}
+  .biz-card .top .ico{font-size:22px;flex-shrink:0}
+  .biz-card .label{font-size:11px;color:#64748b;letter-spacing:.5px;margin-bottom:2px}
+  .biz-card .val{font-size:14px;font-weight:600;color:#0f172a;line-height:1.4}
+
+  /* 痛点手风琴 */
+  .accordion{margin-top:8px}
+  .acc-item{background:#fff;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:10px;overflow:hidden}
+  .acc-head{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:12px;user-select:none;transition:background .15s}
+  .acc-head:hover{background:#fafbfc}
+  .acc-head .pain-num{width:26px;height:26px;border-radius:50%;background:#fee2e2;color:#dc2626;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+  .acc-head .pain-title{flex:1;font-weight:600;font-size:15.5px;color:#0f172a}
+  .acc-head .arrow{color:#94a3b8;font-size:13px;transition:transform .2s}
+  .acc-item.open .acc-head .arrow{transform:rotate(180deg)}
+  .acc-body{padding:0 18px 16px 18px;display:none;border-top:1px solid #f1f5f9;padding-top:14px}
+  .acc-item.open .acc-body{display:block}
+
+  /* 案例提示(痛点展开区底部) */
+  .case-hint{margin-top:10px;padding:8px 12px;background:#ecfeff;border-left:3px solid #06b6d4;border-radius:0 6px 6px 0;font-size:12.5px;color:#0e7490;line-height:1.55}
+
+  /* 关键数据卡 - 可点击展开原话 */
+  .data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .data-card{background:#fff;border-radius:10px;padding:16px 14px;border:1px solid #e2e8f0;text-align:center;cursor:pointer;transition:all .15s;position:relative}
+  .data-card:hover{border-color:#3b82f6;box-shadow:0 2px 8px rgba(59,130,246,.1)}
+  .data-card .label{font-size:11.5px;color:#64748b;letter-spacing:.3px;margin-bottom:8px;line-height:1.4}
+  .data-card .val{font-size:24px;font-weight:700;color:#1e3a8a;letter-spacing:-.5px;line-height:1.1}
+  .data-card .hint{font-size:10.5px;color:#94a3b8;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:4px}
+  .data-card .hint::before{content:"💬"}
+  .data-card .quote-hidden{display:none;text-align:left;margin-top:10px;padding-top:10px;border-top:1px dashed #e2e8f0}
+  .data-card.open{border-color:#3b82f6;background:#fafcff}
+  .data-card.open .hint{display:none}
+  .data-card.open .quote-hidden{display:block}
+
+  /* 三类需求 */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .cat-card{padding:18px;border-radius:12px;border:2px solid;background:#fff}
+  .cat-card.content{border-color:#fbbf24;background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+  .cat-card.office{border-color:#3b82f6;background:linear-gradient(135deg,#eff6ff,#dbeafe)}
+  .cat-card.ops{border-color:#6366f1;background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+  .cat-card .cat-title{font-size:16px;font-weight:700;margin-bottom:8px}
+  .cat-card.content .cat-title{color:#92400e}
+  .cat-card.office .cat-title{color:#1e40af}
+  .cat-card.ops .cat-title{color:#4338ca}
+  .cat-card .cat-items{font-size:13.5px;color:#1e293b;line-height:1.7;margin-bottom:10px}
+
+  /* 不做的事 - 原话独立 */
+  .nogo-list .nogo-item{background:#fef2f2;border-left:4px solid #dc2626;padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:12px}
+  .nogo-list .nogo-title{font-weight:600;color:#991b1b;font-size:14.5px;margin-bottom:4px}
+  .nogo-list .nogo-title::before{content:"✕ ";color:#dc2626;font-weight:700}
+  .nogo-list .nogo-reason{font-size:13px;color:#7f1d1d;margin-bottom:4px}
+
+  /* 疑虑 tab */
+  .doubt-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .doubt-tab{padding:8px 14px;border-radius:8px;background:#f1f5f9;cursor:pointer;font-size:13px;font-weight:500;color:#64748b;border:1px solid transparent;transition:all .15s}
+  .doubt-tab:hover{background:#e2e8f0}
+  .doubt-tab.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+  .doubt-tab .count{margin-left:6px;font-size:11px;opacity:.85}
+  .doubt-content{display:none}
+  .doubt-content.active{display:block}
+  .doubt-summary{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:13.5px;color:#475569;line-height:1.7}
+  .doubt-summary strong{color:#1e3a8a}
+
+  /* 共识时间线 */
+  .timeline{position:relative;padding-left:24px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#cbd5e1}
+  .timeline-item{position:relative;padding-bottom:18px}
+  .timeline-item::before{content:"";position:absolute;left:-21px;top:5px;width:14px;height:14px;border-radius:50%;background:#10b981;border:3px solid #d1fae5}
+  .timeline-item .ti-title{font-weight:600;color:#0f172a;font-size:14.5px;margin-bottom:4px}
+
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;padding-top:18px;border-top:1px solid #e2e8f0}
+
+  @media (max-width: 900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:fixed;left:-240px;width:240px;z-index:100;transition:left .25s}
+    aside.open{left:0}
+    main{padding:24px 20px 60px}
+    .toggle-aside{position:fixed;top:14px;left:14px;background:#1e3a8a;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;z-index:101;cursor:pointer}
+  }
+  @media (min-width:901px){.toggle-aside{display:none}}
+</style>
+</head>
+<body>
+
+<button class="toggle-aside" onclick="document.querySelector('aside').classList.toggle('open')">☰ 目录</button>
+
+<div class="layout">
+
+  <aside>
+    <div class="brand">
+      <h2>{{客户名}}</h2>
+      <div class="sub">{{日期}} 会议纪要 v4</div>
+    </div>
+    <!-- 左侧目录：数字从转录内容动态统计 -->
+    <a class="nav-item active" data-target="sec-1"><span class="ico">👥</span><span>参会人</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-2"><span class="ico">🏢</span><span>业务现状</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-3"><span class="ico">⚠️</span><span>客户痛点</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-4"><span class="ico">🛠️</span><span>已尝试方案</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-5"><span class="ico">📊</span><span>关键数据</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-6"><span class="ico">🎯</span><span>需求归类</span><span class="num">3</span></a>
+    <a class="nav-item" data-target="sec-7"><span class="ico">🚫</span><span>不做的事</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-8"><span class="ico">💭</span><span>客户疑虑</span><span class="num">{{N}}</span></a>
+    <a class="nav-item" data-target="sec-9"><span class="ico">✅</span><span>现场共识</span><span class="num">{{N}}</span></a>
+  </aside>
+
+  <main>
+
+    <!-- ===== 顶部 meta bar（哇塞时刻）===== -->
+    <div class="meta-bar">
+      <div class="item"><div class="label">对话总时长</div><div class="val">{{X}} 分钟</div></div>
+      <div class="item"><div class="label">识别发言人</div><div class="val">{{X}} 位</div></div>
+      <div class="item"><div class="label">关键事实</div><div class="val">{{X}} 条</div></div>
+      <div class="item"><div class="label">引用原话</div><div class="val">{{X}}+ 条</div></div>
+      <div class="item"><div class="label">本纪要生成</div><div class="val">{{X}} 秒</div></div>
+    </div>
+
+    <h1>{{客户名}} · 会议纪要</h1>
+    <p class="subtitle">主题:{{会议主题}} · {{日期}} {{时间}} · 客观记录(请与客户共同校对)</p>
+
+    <!-- ===== 1. 参会人 ===== -->
+    <section id="sec-1">
+      <div class="sec-head"><div class="sec-num">1</div><h2>参会人</h2><span class="count">{{N}} 位</span></div>
+      <div class="people-grid">
+        <!-- 客户方卡片：class="person-card client" -->
+        <div class="person-card client">
+          <span class="role-badge">{{客户方}} · 一号位</span>
+          <div class="name">{{姓名/代号}}</div>
+          <div class="desc">{{一句话描述角色和特征}}</div>
+          <div class="quote-sm"><span class="who">原话</span>"{{从转录中摘取的身份线索原话}}"</div>
+        </div>
+        <!-- 顾问方卡片：class="person-card consultant" -->
+        <div class="person-card consultant">
+          <span class="role-badge">顾问方 · {{角色}}</span>
+          <div class="name">{{姓名}}</div>
+          <div class="desc">{{角色描述}}</div>
+          <div class="quote-sm"><span class="who">原话</span>"{{身份线索原话}}"</div>
+        </div>
+        <!-- 按实际人数重复 -->
+      </div>
+    </section>
+
+    <!-- ===== 2. 业务现状 ===== -->
+    <section id="sec-2">
+      <div class="sec-head"><div class="sec-num">2</div><h2>业务现状</h2><span class="count">{{N}} 项特征</span></div>
+      <div class="biz-grid">
+        <!-- 每张卡必须带 quote-sm 原话 -->
+        <div class="biz-card">
+          <div class="top"><div class="ico">{{emoji}}</div><div><div class="label">{{维度}}</div><div class="val">{{事实}}</div></div></div>
+          <div class="quote-sm"><span class="who">{{发言人}}</span>"{{原话}}"</div>
+        </div>
+        <!-- 按实际业务特征重复 -->
+      </div>
+    </section>
+
+    <!-- ===== 3. 痛点（手风琴 + 双标签）===== -->
+    <section id="sec-3">
+      <div class="sec-head"><div class="sec-num">3</div><h2>客户表达的痛点</h2><span class="count">{{N}} 项</span></div>
+      <p style="color:#64748b;font-size:13px;margin-bottom:14px">点击展开查看原话和详细描述。每条痛点带<span class="tag tag-biz">业务标签</span>+ <span class="tag tag-tech">技术分类</span>。</p>
+
+      <div class="accordion">
+        <!-- 第 1 条默认展开 class="acc-item open"，其余 class="acc-item" -->
+        <div class="acc-item open" onclick="this.classList.toggle('open')">
+          <div class="acc-head"><div class="pain-num">1</div><div class="pain-title">{{痛点标题}}</div><span class="arrow">▼</span></div>
+          <div class="acc-body" onclick="event.stopPropagation()">
+            <div class="fact">{{AI 整理的事实描述，带关键数字用 strong 包裹}}</div>
+            <div class="quote"><span class="who">{{发言人}}</span><span class="quote-inner">{{完整原话，保留口语感}}</span></div>
+            <div class="tags"><span class="tag tag-biz">{{业务标签}}</span><span class="tag tag-tech">{{技术分类}}</span></div>
+            <!-- 案例提示：从客户档案"本场可用案例池"匹配，无匹配则不放 -->
+            <div class="case-hint">💡 可讲案例: {{案例名}}({{来源}})· {{案例名}}({{来源}})</div>
+          </div>
+        </div>
+        <!-- 后续痛点重复，class="acc-item"（不带 open） -->
+      </div>
+    </section>
+
+    <!-- ===== 4. 已尝试方案 ===== -->
+    <section id="sec-4">
+      <div class="sec-head"><div class="sec-num">4</div><h2>客户已尝试的方案 / 工具</h2><span class="count">{{N}} 项</span></div>
+      <!-- 交替 .fact + .quote -->
+      <div class="fact"><strong>{{工具/方案名}}</strong>:{{一句话描述}}</div>
+      <div class="quote"><span class="who">{{发言人}}</span><span class="quote-inner">{{原话}}</span></div>
+      <!-- 后续项加 style="margin-top:18px" -->
+    </section>
+
+    <!-- ===== 5. 关键数据（可点击展开原话）===== -->
+    <section id="sec-5">
+      <div class="sec-head"><div class="sec-num">5</div><h2>现场关键数据</h2><span class="count">{{N}} 项</span></div>
+      <p style="color:#64748b;font-size:13px;margin-bottom:14px">点击任意卡片展开 <span style="color:#92400e">客户原话</span> 出处。</p>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="label">{{数据维度}}</div><div class="val">{{数字}}</div>
+          <div class="hint">点击看原话</div>
+          <div class="quote-hidden"><div class="quote-sm"><span class="who">{{发言人}}</span>"{{原话}}"</div></div>
+        </div>
+        <!-- 按实际数据条数重复 -->
+      </div>
+    </section>
+
+    <!-- ===== 6. 三类需求归类 ===== -->
+    <section id="sec-6">
+      <div class="sec-head"><div class="sec-num">6</div><h2>三类 AI 需求归类</h2><span class="count">3 类</span></div>
+      <p style="color:#64748b;font-size:13px;margin-bottom:14px">基于现场所有痛点,AI 自动归类(对应顾问方解决方案库)。</p>
+      <div class="cat-grid">
+        <div class="cat-card content">
+          <div class="cat-title">📝 内容生成类</div>
+          <div class="cat-items">{{具体需求列表}}</div>
+          <div class="quote" style="margin-top:0"><span class="who">{{发言人}}</span><span class="quote-inner">{{归类相关原话}}</span></div>
+        </div>
+        <div class="cat-card office">
+          <div class="cat-title">📊 办公提效类</div>
+          <div class="cat-items">{{具体需求列表}}</div>
+          <div class="quote" style="margin-top:0"><span class="who">{{发言人}}</span><span class="quote-inner">{{归类相关原话}}</span></div>
+        </div>
+        <div class="cat-card ops">
+          <div class="cat-title">🚀 运营提效类</div>
+          <div class="cat-items">{{具体需求列表}}</div>
+          <div class="quote" style="margin-top:0"><span class="who">{{发言人}}</span><span class="quote-inner">{{归类相关原话}}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. 不做的事 ===== -->
+    <section id="sec-7">
+      <div class="sec-head"><div class="sec-num">7</div><h2>顾问方现场明确"不做"的事</h2><span class="count">{{N}} 项</span></div>
+      <div class="nogo-list">
+        <div class="nogo-item">
+          <div class="nogo-title">{{不做什么}}</div>
+          <div class="nogo-reason">{{原因}}</div>
+          <div class="quote"><span class="who">{{发言人}}</span><span class="quote-inner">{{原话}}</span></div>
+        </div>
+        <!-- 按实际条数重复 -->
+      </div>
+    </section>
+
+    <!-- ===== 8. 客户疑虑（4 类 Tab）===== -->
+    <section id="sec-8">
+      <div class="sec-head"><div class="sec-num">8</div><h2>客户疑虑(分类)</h2><span class="count">{{N}} 条 · 4 类</span></div>
+
+      <!-- 客观分布句：只给计数，不下结论 -->
+      <div class="doubt-summary">
+        <strong>客观分布</strong>:本次对话中,客户疑虑落在「<strong>{{类别1}}</strong>」{{N}} 条、「<strong>{{类别2}}</strong>」{{N}} 条、「<strong>{{类别3}}</strong>」{{N}} 条、「<strong>{{类别4}}</strong>」{{N}} 条。
+      </div>
+
+      <div class="doubt-tabs">
+        <div class="doubt-tab active" data-tab="tab1">🔍 价值疑虑<span class="count">{{N}}</span></div>
+        <div class="doubt-tab" data-tab="tab2">💰 投入疑虑<span class="count">{{N}}</span></div>
+        <div class="doubt-tab" data-tab="tab3">🛠️ 实施疑虑<span class="count">{{N}}</span></div>
+        <div class="doubt-tab" data-tab="tab4">🌱 长期疑虑<span class="count">{{N}}</span></div>
+      </div>
+
+      <div class="doubt-content active" data-tab="tab1">
+        <div class="fact"><strong>{{疑虑标题}}</strong></div>
+        <div class="quote"><span class="who">{{发言人}}</span><span class="quote-inner">{{原话}}</span></div>
+        <!-- 同类多条用 style="margin-top:14px" 间隔 -->
+      </div>
+      <div class="doubt-content" data-tab="tab2"><!-- 同上结构 --></div>
+      <div class="doubt-content" data-tab="tab3"><!-- 同上结构 --></div>
+      <div class="doubt-content" data-tab="tab4"><!-- 同上结构 --></div>
+    </section>
+
+    <!-- ===== 9. 现场共识（时间线）===== -->
+    <section id="sec-9">
+      <div class="sec-head"><div class="sec-num">9</div><h2>现场达成的初步共识</h2><span class="count">{{N}} 项</span></div>
+      <div class="timeline">
+        <!-- 普通共识节点 -->
+        <div class="timeline-item">
+          <div class="ti-title">{{共识标题}}</div>
+          <div class="quote"><span class="who">{{发言人}}</span><span class="quote-inner">{{原话}}</span></div>
+        </div>
+        <!-- 对话类节点：用 .dialog 包裹双方原话 -->
+        <div class="timeline-item">
+          <div class="ti-title">{{共识标题}}</div>
+          <div class="dialog">
+            <div class="quote"><span class="who">{{客户}}</span><span class="quote-inner">{{客户原话}}</span></div>
+            <div class="quote reply"><span class="who">{{顾问}}</span><span class="quote-inner">{{顾问回复}}</span></div>
+          </div>
+        </div>
+        <!-- 按实际条数重复 -->
+      </div>
+    </section>
+
+    <footer>
+      本纪要为 AI 客观整理,未做主观分析。请客户与顾问共同核对内容准确性,如有遗漏或误差请补充。
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(item.dataset.target);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      navItems.forEach(n=>n.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelector('aside').classList.remove('open');
+    });
+  });
+
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navItems.forEach(n => {
+          n.classList.toggle('active', n.dataset.target === id);
+        });
+      }
+    });
+  }, {rootMargin:'-30% 0px -60% 0px'});
+  sections.forEach(s => observer.observe(s));
+
+  const doubtTabs = document.querySelectorAll('.doubt-tab');
+  const doubtContents = document.querySelectorAll('.doubt-content');
+  doubtTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      doubtTabs.forEach(t=>t.classList.remove('active'));
+      doubtContents.forEach(c=>c.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.doubt-content[data-tab="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.data-card').forEach(c=>{
+    c.addEventListener('click',()=>c.classList.toggle('open'));
+  });
+</script>
+
+</body>
+</html>

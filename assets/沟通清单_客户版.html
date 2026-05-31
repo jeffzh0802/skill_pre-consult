@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天我们会聊到</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#f8fafc,#eef2ff);color:#0f172a;line-height:1.7;font-size:15px;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto;padding:36px 22px 60px}
+
+  .hero{text-align:center;margin-bottom:32px}
+  .hero .tag{display:inline-block;background:#1e3a8a;color:#fff;padding:4px 14px;border-radius:20px;font-size:11.5px;letter-spacing:1.5px;margin-bottom:14px}
+  .hero h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+  .hero p{color:#64748b;font-size:14px;max-width:520px;margin:0 auto}
+
+  .intro{background:#fff;border-radius:14px;padding:24px 26px;margin-bottom:16px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  .intro-hero{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .intro-hero .time-badge{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+  .intro-hero .role-tag{font-size:11.5px;color:#64748b;letter-spacing:.3px}
+  .intro-body{font-size:14.5px;color:#334155;line-height:1.8}
+  .intro-body strong{color:#1e3a8a;font-weight:700}
+  .intro-body .highlight{background:linear-gradient(transparent 62%,#fde68a 62%);padding:0 2px;font-weight:600;color:#0f172a}
+  .intro-divider{height:1px;background:#e2e8f0;margin:16px -26px 14px}
+  .intro-sub{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#64748b;line-height:1.7}
+  .intro-sub .ico-sm{font-size:15px;flex-shrink:0;margin-top:1px}
+  .intro-sub strong{color:#475569;font-weight:600}
+
+  /* 建议参与人员 */
+  .who-block{background:linear-gradient(180deg,#f0fdfa,#ffffff 70%);border-radius:14px;padding:22px 24px;margin-bottom:16px;border:1px solid #a7f3d0}
+  .who-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .who-title .label{background:#065f46;color:#fff;padding:4px 11px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.8px}
+  .who-title h3{font-size:16px;font-weight:800;color:#064e3b;letter-spacing:-.2px}
+  .who-title .hint{font-size:12px;color:#0f766e;margin-left:auto}
+  .who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+  .who-item{background:#fff;border:1px solid #a7f3d0;border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+  .who-item .emoji{font-size:22px;flex-shrink:0;line-height:1}
+  .who-item .name{font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:2px;line-height:1.35}
+  .who-item .why{font-size:11.5px;color:#0f766e;line-height:1.5}
+  .who-note{font-size:12.5px;color:#047857;line-height:1.65;padding-top:10px;border-top:1px dashed #a7f3d0}
+  .who-note strong{color:#064e3b}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{background:#fff;border-radius:14px;padding:18px 20px;border:1px solid #e2e8f0;transition:all .2s;position:relative;overflow:hidden}
+  .card:hover{border-color:#3b82f6;transform:translateY(-1px);box-shadow:0 4px 16px rgba(59,130,246,.08)}
+  .card .num{position:absolute;right:16px;top:14px;font-size:38px;font-weight:800;color:#f1f5f9;line-height:1;letter-spacing:-2px}
+  .card .ico{font-size:22px;margin-bottom:8px;display:block}
+  .card .title{font-size:16px;font-weight:700;margin-bottom:6px;color:#0f172a;position:relative;z-index:1}
+  .card .desc{font-size:13px;color:#64748b;line-height:1.65;position:relative;z-index:1}
+
+  .footer-note{background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;padding:14px 18px;margin-top:26px;font-size:13px;color:#78350f;line-height:1.7}
+  .footer-note strong{color:#92400e}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="tag">今 天 的 沟 通</div>
+    <h1>我们会聊到这些</h1>
+  </div>
+
+  <div class="intro">
+    <div class="intro-hero">
+      <span class="time-badge">⏱ 预计 60-90 分钟</span>
+      <span class="role-tag">· 我们共创,不是我们汇报</span>
+    </div>
+    <div class="intro-body">
+      这不是一份要您填的问卷。今天我们会聊到下面<strong>六个方向</strong>,<span class="highlight">您作为最懂业务、最懂团队的人</span>,我们作为<span class="highlight">懂 AI 落地的技术伙伴</span>,一起把 AI 在您企业里真正能用起来的场景挖出来——找到<strong>最适合您的那条 AI 赋能路径</strong>,而不是套用别人的模板。
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-sub">
+      <span class="ico-sm">🤖</span>
+      <div>全程会有<strong>顶尖 AI 大模型</strong>辅助我们一起梳理、整理、出方案。您只要<strong>保持真实</strong>——想到什么说什么、卡在哪里讲哪里——AI 就能把这些信息变成您看得懂、用得上的结果。</div>
+    </div>
+    <div class="intro-sub" style="margin-top:8px">
+      <span class="ico-sm">🎯</span>
+      <div>哪个方向您最关心,我们就<strong>往深里聊</strong>;哪个一带而过也完全没问题。不用提前准备资料——<strong>您真实的业务日常、最挠头的场景、最具体的数字</strong>,就是今天最有价值的信息。</div>
+    </div>
+  </div>
+
+  <div class="who-block">
+    <div class="who-title">
+      <span class="label">👥 建议参与人员</span>
+      <h3>把对的人聚齐,AI 落地才能真正扎进业务</h3>
+    </div>
+    <div class="who-grid">
+      <div class="who-item">
+        <span class="emoji">👔</span>
+        <div>
+          <div class="name">老板 / 核心决策者</div>
+          <div class="why">方向拍板、预算拍板</div>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="emoji">🎯</span>
+        <div>
+          <div class="name">业务骨干</div>
+          <div class="why">最清楚业务真实链路和瓶颈</div>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="emoji">🛠️</span>
+        <div>
+          <div class="name">一线实操人员</div>
+          <div class="why">知道每天卡在哪、重复劳动有多少</div>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="emoji">🌱</span>
+        <div>
+          <div class="name">HR / 培训负责人</div>
+          <div class="why">后续团队 AI 素养落地的推动者</div>
+        </div>
+      </div>
+      <div class="who-item">
+        <span class="emoji">💻</span>
+        <div>
+          <div class="name">IT / 技术负责人</div>
+          <div class="why">系统对接、数据口径、安全边界</div>
+        </div>
+      </div>
+    </div>
+    <div class="who-note">
+      💡 <strong>为什么这几类人都建议到场</strong>:AI 真正落地不是"买个工具"——它要在<strong>决策、业务、操作、团队、系统</strong>五个层面同时发生作用。有他们在,我们聊出来的方向才能立刻判断"是否可行、能不能推"。
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="num">1</span>
+      <span class="ico">🏢</span>
+      <div class="title">您的业务现状</div>
+      <div class="desc">公司在做什么、团队是怎么搭的、几条业务线、现在哪里是主力</div>
+    </div>
+
+    <div class="card">
+      <span class="num">2</span>
+      <span class="ico">⚠️</span>
+      <div class="title">现在最卡的事</div>
+      <div class="desc">哪些工作每天/每周让人最头疼,员工抱怨多、老板自己还在救火的场景</div>
+    </div>
+
+    <div class="card">
+      <span class="num">3</span>
+      <span class="ico">📊</span>
+      <div class="title">具体的数字</div>
+      <div class="desc">这些事吃掉多少人工时、几个人在做、一年花多少钱——越具体越能算清账</div>
+    </div>
+
+    <div class="card">
+      <span class="num">4</span>
+      <span class="ico">🛠️</span>
+      <div class="title">之前尝试过什么</div>
+      <div class="desc">用过哪些工具或方案、效果怎么样、为什么没坚持下去</div>
+    </div>
+
+    <div class="card">
+      <span class="num">5</span>
+      <span class="ico">🌟</span>
+      <div class="title">您期望的样子</div>
+      <div class="desc">理想状态是什么、对标谁做得好、大概愿意投入多少去换这个结果</div>
+    </div>
+
+    <div class="card">
+      <span class="num">6</span>
+      <span class="ico">🤝</span>
+      <div class="title">谁来推动</div>
+      <div class="desc">公司内部谁拍板、谁落地、今天没来的关键角色后面要不要拉一起</div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    💡 <strong>聊完您会拿到</strong>:一份结构化的<strong>现场纪要</strong>(会议 40 分钟时就能给您过目),以及一张专属于您企业的<strong>AI 落地诊断页</strong>(会议结束前当场生成)——您可以带回去和团队/合伙人一起看。
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "installByDefault": false,
+  "presentation": {
+    "displayName": "crm",
+    "examples": [],
+    "tags": []
+  },
+  "organization": {
+    "companies": [
+      {
+        "id": "ikingsley",
+        "label": "Ikingsley",
+        "order": 60
+      }
+    ],
+    "departments": []
+  },
+  "lineage": {
+    "rootSkillId": "sk_5c9210e9-2f95-44ed-b240-f8fd71692301"
+  },
+  "publish": {
+    "skillId": "sk_5c9210e9-2f95-44ed-b240-f8fd71692301",
+    "publishedBundleHash": "4655399e592766dfea3e53aadd906c8e9be4b8ee",
+    "publishedPayloadHash": "63963b60b220f045354f7eb8d25ea664ec428bfc64b3186c7038e74220e90bc7",
+    "installedMarketPayloadHash": "63963b60b220f045354f7eb8d25ea664ec428bfc64b3186c7038e74220e90bc7",
+    "installedLocalPayloadHash": "63963b60b220f045354f7eb8d25ea664ec428bfc64b3186c7038e74220e90bc7"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "totalBytes": 259809,
+  "files": [
+    {
+      "path": "FLOW.html",
+      "byteSize": 44971,
+      "contentHash": "e30b13bf24d601d3e07088ce418d2d6b6589ca3d1122435d0c5d8695d825cf45",
+      "hashKind": "raw"
+    },
+    {
+      "path": "FLOW.md",
+      "byteSize": 7773,
+      "contentHash": "fd0208fa77a880ba59b88dfff5e5dbc1e8f075204104dbda42ef13df8f7c4732",
+      "hashKind": "raw"
+    },
+    {
+      "path": "SKILL.md",
+      "byteSize": 8134,
+      "contentHash": "17735a83c21c11c0682ae95bc3a98895f26a99481759c688246b71ff71725c26",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/客户档案模板.md",
+      "byteSize": 2020,
+      "contentHash": "8e3c4f5fab6d18df1a8b28f27f5b15a95a4b5f6ea077a6862d5385fbae444d7c",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/成果网页模板.html",
+      "byteSize": 11172,
+      "contentHash": "778c1f6cb23d064e723dec992cc4a8efda839c8facc3ea9bcc05e6b5e69e1d07",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/案例卡片模板.md",
+      "byteSize": 1942,
+      "contentHash": "200287d069db0c98d73ebe48fdca3fd40cacfb66c4c82715fd36f339c8be27bf",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/沟通清单_客户版.html",
+      "byteSize": 9307,
+      "contentHash": "9d4ad3fd052cbbd8d2319c26ff109cb8514d11e6b99fc8c94ec5e57f2c5c2c39",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/沟通清单_顾问版.html",
+      "byteSize": 26341,
+      "contentHash": "4805b6fe849d7058ba2a2a835a2a748076c043ef02ee5b88576e44e3a8ff9036",
+      "hashKind": "raw"
+    },
+    {
+      "path": "assets/纪要模板_v4.html",
+      "byteSize": 24277,
+      "contentHash": "20beadaecd659d86e9d11e7885a22fbd5bd10901f9bdf3970624812d11eefa55",
+      "hashKind": "raw"
+    },
+    {
+      "path": "bigapple/metadata.json",
+      "byteSize": 834,
+      "contentHash": "bb1a1283b778e6e8e841f50480fe99d28440fe8eda77fa71c788bc25db13167d",
+      "hashKind": "normalized-bigapple"
+    },
+    {
+      "path": "knowledge/产品库/Skill定制.md",
+      "byteSize": 2419,
+      "contentHash": "22ce7d2bca4b5707ce8b95ad0e18aa9caeac816e528c8aa2a7b07617bf3f3b28",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/产品库/实操工作坊.md",
+      "byteSize": 3104,
+      "contentHash": "a5af7be076bf79e9f4cbc941603ab54be4dfdaedb640c60d2a2e02a473523887",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/产品库/推荐决策树.md",
+      "byteSize": 3716,
+      "contentHash": "f6b079a9187d8df038e95b417d648ee68b30c40dee26ee392c295f46b6928faa",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/INDEX.html",
+      "byteSize": 21582,
+      "contentHash": "dab8f2652c6d337001d8f1b8cd61ac273374a2a5c64aac50086dabee06a29365",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/anker_组织AI转型.md",
+      "byteSize": 3278,
+      "contentHash": "29e01487403b126790a72e5a39155131d6a263ff9692bb37739a455110567960",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/character_replika_陪伴AI.md",
+      "byteSize": 1733,
+      "contentHash": "19a4aa773548e58e2e36ef338d995e519b7dfa23337d0b6c7982f4ee78a74fda",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/copilot_研发提效.md",
+      "byteSize": 2448,
+      "contentHash": "33ce7efef49c81ddba6984da6c1c570477fccbbe7d6a8b2a657190ef426ae418",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/coze_零代码.md",
+      "byteSize": 2529,
+      "contentHash": "923bfaf7f3e882ad34c57cfb0d612d9d755876a1c38b6ad93314466b912af38a",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/feishu_智能伙伴.md",
+      "byteSize": 1987,
+      "contentHash": "1ddf8c8a571a4ea308b4de698c12096b74f05b5d8d2f088c32f8bbfd7314c390",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/jasper_营销AI.md",
+      "byteSize": 2320,
+      "contentHash": "115bcda99331bf2641330e2d8e83640e56ab6bf2ed0de7c244299e2d55ca11e0",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/klarna_AI客服.md",
+      "byteSize": 2513,
+      "contentHash": "f135888f64f85030ab812ee4020c9e5b27f388071c60973bb6896ad079f6ad92",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/meituan_alibaba_客服AI.md",
+      "byteSize": 1718,
+      "contentHash": "7b6b9a9a52e676834ddf281b0c45719cdbc36266819a294025455238b3ec1389",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/miaoya_AI写真.md",
+      "byteSize": 2138,
+      "contentHash": "0be525d435a31af9a315f2d7fba2fa7467b99b24934c182c1b48dd874686583c",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/morgan_stanley_知识库AI.md",
+      "byteSize": 2450,
+      "contentHash": "5b41f6284f990670568cab8d6ad17334ebc0809420b2bc186f028586ebdc8c39",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/shopify_sidekick.md",
+      "byteSize": 2133,
+      "contentHash": "201bb70683534e2aece4941d6c1b73e1de0e7c91766902c34a01c35d1087f94f",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/外部标杆/yum_china_连锁门店AI.md",
+      "byteSize": 2414,
+      "contentHash": "a730e444b71d7e25bf8035d3f46592132d2b62db5ef3e439099bb9bdd974f50a",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/自家素材/README.md",
+      "byteSize": 1818,
+      "contentHash": "b6e29af5d7141773f22dd6b60ffc00ce871dc7daa57d69cd36cdb45b2af89c7d",
+      "hashKind": "raw"
+    },
+    {
+      "path": "knowledge/案例与标杆库/自家素材/_示例_涂料加盟店设计.md",
+      "byteSize": 2761,
+      "contentHash": "1c24ff9e68a634f9c29e90ffc381812545d7d413b9e4f5600050df10d32c4503",
+      "hashKind": "raw"
+    },
+    {
+      "path": "references/1_会前.md",
+      "byteSize": 9419,
+      "contentHash": "26ea4da5b684f52e322ec2116a21babd207e9fc6e7675750db8aba8641f8d310",
+      "hashKind": "raw"
+    },
+    {
+      "path": "references/2_纪要.md",
+      "byteSize": 8610,
+      "contentHash": "3d982887c8bdb7d6ee386b3bc58acb1213080d2ec0d32071b5961d0b066f9018",
+      "hashKind": "raw"
+    },
+    {
+      "path": "references/3_提问.md",
+      "byteSize": 7592,
+      "contentHash": "1fe5a04dcd0d337c47320104673b660dd4e0143ec7d18c496f361080503d38f4",
+      "hashKind": "raw"
+    },
+    {
+      "path": "references/4_成果.md",
+      "byteSize": 11149,
+      "contentHash": "3f2d72cc4c40c87c30798481147d7292e02655571e95652b71b190ea02900665",
+      "hashKind": "raw"
+    },
+    {
+      "path": "references/5_问卷.md",
+      "byteSize": 6470,
+      "contentHash": "7a4925798bf77fcb6d038fb4edcbef136d6816e23a2b3117f9fabee23c464625",
+      "hashKind": "raw"
+    },
+    {
+      "path": "如何上手.html",
+      "byteSize": 16737,
+      "contentHash": "c3c60d319c044c687d4dc7bc4ae8ea1861839ee068050f5f6c01ee944a794c83",
+      "hashKind": "raw"
+    }
+  ],
+  "payloadHash": "63963b60b220f045354f7eb8d25ea664ec428bfc64b3186c7038e74220e90bc7"
+}

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户洽谈 Skill · 完整流程</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#0f172a;line-height:1.65;font-size:15px}
+
+  .layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+
+  aside{background:#0f172a;color:#cbd5e1;padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside .brand{padding:0 20px 18px;border-bottom:1px solid #1e293b;margin-bottom:14px}
+  aside .brand h2{color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px;margin-bottom:4px}
+  aside .brand .sub{font-size:11px;color:#64748b;letter-spacing:.5px}
+  aside a{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;color:#94a3b8;cursor:pointer;border-left:3px solid transparent;transition:all .15s;text-decoration:none}
+  aside a:hover{background:#1e293b;color:#fff}
+  aside a.active{background:#1e293b;color:#fff;border-left-color:#3b82f6}
+  aside a .ico{width:22px;text-align:center;font-size:13px}
+  aside .group-label{padding:14px 20px 6px;font-size:10.5px;color:#475569;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+
+  main{padding:32px 48px 80px;max-width:1120px}
+  h1{font-size:32px;font-weight:800;letter-spacing:-.8px;color:#0f172a;margin-bottom:8px}
+  .lede{color:#64748b;font-size:15px;margin-bottom:22px;max-width:780px;line-height:1.7}
+
+  /* 90/60 切换 */
+  .mode-switch{display:inline-flex;background:#0f172a;border-radius:50px;padding:4px;gap:2px;margin-bottom:28px;box-shadow:0 2px 10px rgba(15,23,42,.15)}
+  .mode-btn{padding:10px 22px;border:none;background:transparent;color:#94a3b8;font-size:14px;font-weight:600;border-radius:50px;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:.3px}
+  .mode-btn:hover{color:#fff}
+  .mode-btn.active{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;box-shadow:0 2px 8px rgba(59,130,246,.4)}
+  .mode-btn .tag{font-size:10.5px;opacity:.7;margin-left:4px}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:38px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:14px;padding:22px 24px;color:#fff;box-shadow:0 4px 24px rgba(30,58,138,.2)}
+  .hero-stats .s .label{font-size:11px;letter-spacing:1.2px;opacity:.82;text-transform:uppercase}
+  .hero-stats .s .val{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+
+  section{margin-bottom:44px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #e2e8f0}
+  .sec-head h2{font-size:22px;font-weight:700;letter-spacing:-.3px;color:#0f172a}
+  .sec-head .tip{font-size:12.5px;color:#94a3b8;margin-left:auto}
+
+  /* 时间轴(核心可视化) */
+  .timeline-wrap{background:#fff;border-radius:16px;padding:24px;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(15,23,42,.04);margin-bottom:28px}
+  .timeline-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+  .timeline-header .tl-title{font-size:15px;font-weight:700;color:#0f172a}
+  .timeline-header .tl-total{font-size:12.5px;color:#64748b;background:#f1f5f9;padding:4px 12px;border-radius:12px}
+  .timeline-bar{height:54px;border-radius:10px;overflow:hidden;display:flex;background:#f1f5f9;margin-bottom:14px;border:1px solid #e2e8f0}
+  .tl-seg{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;font-size:11px;font-weight:600;position:relative;transition:all .3s;overflow:hidden;letter-spacing:.3px;cursor:help}
+  .tl-seg .tl-label{font-size:10.5px;opacity:.95;white-space:nowrap;line-height:1.2}
+  .tl-seg .tl-min{font-size:10px;opacity:.85;margin-top:1px}
+  .tl-seg:hover{filter:brightness(1.15)}
+  .tl-seg.warm{background:#64748b}
+  .tl-seg.talk{background:linear-gradient(180deg,#0f766e,#14b8a6)}
+  .tl-seg.ai-wait{background:repeating-linear-gradient(45deg,#a855f7,#a855f7 4px,#9333ea 4px,#9333ea 8px)}
+  .tl-seg.screen{background:linear-gradient(180deg,#b45309,#f59e0b)}
+  .tl-seg.talk2{background:linear-gradient(180deg,#1e40af,#3b82f6)}
+  .tl-seg.screen2{background:linear-gradient(180deg,#be123c,#f43f5e)}
+  .tl-seg.end{background:#475569}
+
+  .tl-legend{display:flex;flex-wrap:wrap;gap:12px;padding-top:10px;border-top:1px dashed #e2e8f0}
+  .tl-legend .lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569}
+  .tl-legend .dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+  .tl-legend .dot.warm{background:#64748b}
+  .tl-legend .dot.talk{background:#14b8a6}
+  .tl-legend .dot.ai-wait{background:repeating-linear-gradient(45deg,#a855f7,#a855f7 3px,#9333ea 3px,#9333ea 6px)}
+  .tl-legend .dot.screen{background:#f59e0b}
+  .tl-legend .dot.talk2{background:#3b82f6}
+  .tl-legend .dot.screen2{background:#f43f5e}
+
+  /* 环节详细表 */
+  .step-table{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0}
+  .step-row{display:grid;grid-template-columns:90px 1fr 60px;gap:18px;padding:16px 20px;border-top:1px solid #f1f5f9;align-items:flex-start;transition:background .15s}
+  .step-row:first-child{border-top:none}
+  .step-row:hover{background:#fafbfc}
+  .step-row.highlight{background:linear-gradient(90deg,#fffbeb,transparent 70%);border-left:3px solid #f59e0b}
+  .step-row.ai-row{background:linear-gradient(90deg,#faf5ff,transparent 70%);border-left:3px solid #a855f7}
+  .step-time{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;color:#475569;font-weight:600;padding-top:2px}
+  .step-time .dur{display:block;color:#94a3b8;font-size:11px;margin-top:2px}
+  .step-body .step-name{font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+  .step-body .step-name .emo{font-size:16px}
+  .step-body .step-desc{font-size:13px;color:#475569;line-height:1.65}
+  .step-body .step-desc .hl{background:#fef3c7;padding:1px 5px;border-radius:3px;color:#78350f;font-weight:500}
+  .step-body .step-desc .fill{background:#ede9fe;padding:1px 5px;border-radius:3px;color:#6d28d9;font-weight:500}
+  .step-dur-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;text-align:center}
+  .step-dur-tag.t-talk{background:#d1fae5;color:#047857}
+  .step-dur-tag.t-screen{background:#fef3c7;color:#92400e}
+  .step-dur-tag.t-ai{background:#ede9fe;color:#6d28d9}
+  .step-dur-tag.t-other{background:#f1f5f9;color:#475569}
+
+  /* 阶段卡片 */
+  .stage-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.05);margin-bottom:18px;border:1px solid #e2e8f0}
+  .stage-header{padding:18px 24px;display:flex;align-items:center;gap:16px;color:#fff;position:relative}
+  .stage-header.s1{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+  .stage-header.s2{background:linear-gradient(135deg,#b45309,#f59e0b)}
+  .stage-header.s3{background:linear-gradient(135deg,#1e40af,#3b82f6)}
+  .stage-header.s4{background:linear-gradient(135deg,#be123c,#f43f5e)}
+  .stage-header.s5{background:linear-gradient(135deg,#6d28d9,#a855f7)}
+  .stage-num{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex-shrink:0;border:1.5px solid rgba(255,255,255,.3)}
+  .stage-title{flex:1}
+  .stage-title .t{font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .stage-title .when{font-size:12.5px;opacity:.92;margin-top:4px;font-family:"SF Mono",Menlo,monospace}
+  .stage-time{background:rgba(255,255,255,.18);padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600;flex-shrink:0;letter-spacing:.3px}
+
+  .stage-body{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .stage-body .col{display:flex;flex-direction:column;gap:12px}
+  .role-block{background:#f8fafc;border-radius:10px;padding:13px 15px;border:1px solid #e2e8f0}
+  .role-block .role-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+  .role-block.user .role-tag{background:#dbeafe;color:#1e40af}
+  .role-block.ai .role-tag{background:#fae8ff;color:#86198f}
+  .role-block.client .role-tag{background:#fef3c7;color:#92400e}
+  .role-block ul{list-style:none;padding:0}
+  .role-block li{font-size:13px;color:#334155;padding:3px 0 3px 14px;position:relative;line-height:1.6}
+  .role-block li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:#94a3b8}
+
+  .outputs{grid-column:1/-1;background:linear-gradient(90deg,#f0fdfa,#ecfeff);border-radius:10px;padding:13px 16px;border:1px solid #a7f3d0}
+  .outputs-label{font-size:10.5px;font-weight:700;letter-spacing:1px;color:#047857;margin-bottom:8px}
+  .outputs-label::before{content:"📤 "}
+  .output-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px dashed #a7f3d0}
+  .output-item:first-of-type{border-top:none}
+  .output-item .of-ico{font-size:16px;flex-shrink:0;margin-top:1px}
+  .output-item .of-path{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:#065f46;background:#fff;padding:1px 6px;border-radius:4px;border:1px solid #a7f3d0;display:inline-block;margin-bottom:3px;word-break:break-all}
+  .output-item .of-desc{font-size:12.5px;color:#0f766e;line-height:1.55}
+
+  /* 贯穿三件事 */
+  .three-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .three-card{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid #e2e8f0;border-top:4px solid}
+  .three-card.psych{border-top-color:#10b981}
+  .three-card.line{border-top-color:#8b5cf6}
+  .three-card.forbid{border-top-color:#ef4444}
+  .three-card.case{border-top-color:#06b6d4;background:linear-gradient(180deg,#ecfeff,#fff 50%)}
+  .three-card .tc-title{font-size:14.5px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .three-card .tc-title .emoji{font-size:17px}
+  .three-card ul{list-style:none}
+  .three-card li{font-size:12.5px;color:#334155;padding:5px 0 5px 18px;position:relative;line-height:1.55}
+  .three-card li::before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:50%}
+  .three-card.psych li::before{background:#10b981}
+  .three-card.line li::before{background:#8b5cf6}
+  .three-card.case li::before{background:#06b6d4}
+  .three-card.forbid li::before{background:#ef4444}
+  .three-card li strong{color:#0f172a;font-weight:600}
+
+  .archive-box{background:linear-gradient(90deg,#eef2ff,#e0e7ff);border-radius:14px;padding:20px 24px;border:1px solid #c7d2fe;display:flex;align-items:center;gap:22px;margin-bottom:24px}
+  .archive-box .ico{font-size:42px;flex-shrink:0}
+  .archive-box h3{font-size:16px;font-weight:700;color:#3730a3;margin-bottom:6px}
+  .archive-box p{font-size:13.5px;color:#4338ca;line-height:1.65}
+  .archive-box code{background:#fff;padding:2px 7px;border-radius:4px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:#3730a3;border:1px solid #c7d2fe}
+
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #e2e8f0}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:fixed;left:-220px;width:220px;z-index:100;transition:left .25s}
+    aside.open{left:0}
+    main{padding:24px 18px 60px}
+    .stage-body{grid-template-columns:1fr}
+    .step-row{grid-template-columns:70px 1fr;gap:12px}
+    .step-dur-tag{display:none}
+    .toggle{position:fixed;top:12px;left:12px;background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;z-index:101;cursor:pointer}
+  }
+  @media (min-width:901px){.toggle{display:none}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
+<div class="layout">
+
+  <aside>
+    <div class="brand">
+      <h2>客户洽谈 Skill</h2>
+      <div class="sub">完整流程 · FLOW</div>
+    </div>
+    <a href="#intro" class="active"><span class="ico">🏠</span>开篇</a>
+    <a href="#timeline"><span class="ico">🕐</span>时间分配</a>
+    <a href="#archive"><span class="ico">📁</span>档案机制</a>
+    <div class="group-label">5 个阶段</div>
+    <a href="#s1"><span class="ico">1️⃣</span>会前</a>
+    <a href="#s2"><span class="ico">2️⃣</span>纪要</a>
+    <a href="#s3"><span class="ico">3️⃣</span>作战手册</a>
+    <a href="#s4"><span class="ico">4️⃣</span>成果页</a>
+    <a href="#s5"><span class="ico">5️⃣</span>问卷</a>
+    <div class="group-label">心法</div>
+    <a href="#philosophy"><span class="ico">🧭</span>贯穿四件事</a>
+    <a href="knowledge/案例与标杆库/INDEX.html" target="_blank"><span class="ico">📚</span>打开案例库</a>
+  </aside>
+
+  <main>
+    <section id="intro">
+      <h1>客户洽谈 Skill · 完整流程</h1>
+      <p class="lede">打单周期 = <strong>一次 60-90 分钟沟通 + 会后 30 分钟问卷</strong>。5 个阶段穿插在一次会议的不同时段,AI 边用边产。这份文档讲清每个环节里<strong>你 / 客户 / AI 各自做什么、要多久、产出什么</strong>。</p>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="m90" onclick="setMode('m90')">⏱ 90 分钟<span class="tag">标准</span></button>
+        <button class="mode-btn" data-mode="m60" onclick="setMode('m60')">⚡ 60 分钟<span class="tag">压缩</span></button>
+      </div>
+
+      <div class="hero-stats" data-mode-show="m90">
+        <div class="s"><div class="label">总时长</div><div class="val">90 分钟</div></div>
+        <div class="s"><div class="label">核心现场</div><div class="val">广度 30min</div></div>
+        <div class="s"><div class="label">打单现场</div><div class="val">深度 25min</div></div>
+        <div class="s"><div class="label">AI 等待</div><div class="val">2+2+3min</div></div>
+        <div class="s"><div class="label">投屏高光</div><div class="val">6+9min</div></div>
+      </div>
+      <div class="hero-stats" data-mode-show="m60" style="display:none">
+        <div class="s"><div class="label">总时长</div><div class="val">60 分钟</div></div>
+        <div class="s"><div class="label">核心现场</div><div class="val">广度 20min</div></div>
+        <div class="s"><div class="label">打单现场</div><div class="val">深度 15min</div></div>
+        <div class="s"><div class="label">AI 等待</div><div class="val">2+2+3min</div></div>
+        <div class="s"><div class="label">投屏高光</div><div class="val">3+7min</div></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="sec-head"><h2>🕐 会议时间分配</h2><span class="tip">每个环节分配多长 · 左上角切换版本</span></div>
+
+      <!-- 90min 时间轴 -->
+      <div data-mode-show="m90">
+        <div class="timeline-wrap">
+          <div class="timeline-header">
+            <div class="tl-title">🟢 90 分钟标准版时间轴</div>
+            <div class="tl-total">总计 90min · AI 等待 7min(分 3 次)</div>
+          </div>
+          <div class="timeline-bar">
+            <div class="tl-seg warm" style="flex:5" title="0-5 开场">
+              <div class="tl-label">暖场</div><div class="tl-min">5'</div>
+            </div>
+            <div class="tl-seg warm" style="flex:5" title="5-10 开录铺垫">
+              <div class="tl-label">铺垫</div><div class="tl-min">5'</div>
+            </div>
+            <div class="tl-seg talk" style="flex:30" title="10-40 广度提问 A-F 18 题">
+              <div class="tl-label">🎙 广度提问</div><div class="tl-min">30'</div>
+            </div>
+            <div class="tl-seg ai-wait" style="flex:2" title="40-42 AI 出纪要"><div class="tl-label">⚡</div><div class="tl-min">2'</div></div>
+            <div class="tl-seg screen" style="flex:6" title="42-48 投屏纪要,客户校对(哇塞时刻 #1)">
+              <div class="tl-label">📊 投屏纪要</div><div class="tl-min">6'</div>
+            </div>
+            <div class="tl-seg ai-wait" style="flex:2" title="48-50 AI 出作战手册"><div class="tl-label">⚡</div><div class="tl-min">2'</div></div>
+            <div class="tl-seg talk2" style="flex:25" title="50-75 深度提问 6-9 题">
+              <div class="tl-label">🎯 深度提问</div><div class="tl-min">25'</div>
+            </div>
+            <div class="tl-seg ai-wait" style="flex:3" title="75-78 AI 出成果页"><div class="tl-label">⚡</div><div class="tl-min">3'</div></div>
+            <div class="tl-seg screen2" style="flex:9" title="78-87 投屏成果页(打单关键一击)">
+              <div class="tl-label">🎨 投屏成果</div><div class="tl-min">9'</div>
+            </div>
+            <div class="tl-seg end" style="flex:3" title="87-90 收尾共识">
+              <div class="tl-label">收尾</div><div class="tl-min">3'</div>
+            </div>
+          </div>
+          <div class="tl-legend">
+            <div class="lg"><span class="dot warm"></span>暖场/铺垫/收尾</div>
+            <div class="lg"><span class="dot talk"></span>广度提问(阶段 1 清单)</div>
+            <div class="lg"><span class="dot ai-wait"></span>AI 处理(安排填充动作)</div>
+            <div class="lg"><span class="dot screen"></span>投屏纪要(哇塞 #1)</div>
+            <div class="lg"><span class="dot talk2"></span>深度提问(作战手册)</div>
+            <div class="lg"><span class="dot screen2"></span>投屏成果(打单一击)</div>
+          </div>
+        </div>
+
+        <div class="step-table">
+          <div class="step-row"><div class="step-time">0-5<span class="dur">5min</span></div><div class="step-body"><div class="step-name"><span class="emo">🤝</span>开场寒暄</div><div class="step-desc">不录音,介绍自己 + 暖场</div></div><div class="step-dur-tag t-other">开场</div></div>
+          <div class="step-row"><div class="step-time">5-10<span class="dur">5min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎙</span>开录音 + 投屏客户版清单</div><div class="step-desc">说明"我会全程录音,AI 现场帮我们整理",投屏<span class="hl">阶段 1 客户版清单</span>同步 6 大方向</div></div><div class="step-dur-tag t-other">铺垫</div></div>
+          <div class="step-row highlight"><div class="step-time">10-40<span class="dur">30min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎙</span>广度提问(核心 · 阶段 1 清单)</div><div class="step-desc">对着<span class="hl">顾问版沟通清单</span>选择性问 A-F 18 题,老板讲业务/痛点/数字/已尝试/期望/决策链;你在 textarea 实时记关键词;G 类临时加题</div></div><div class="step-dur-tag t-talk">核心</div></div>
+          <div class="step-row ai-row"><div class="step-time">40-42<span class="dur">2min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 2 纪要生成</div><div class="step-desc">把转录+手记丢给 AI。<span class="fill">填充动作:倒水 / 看办公室 / 行业闲话</span>,不能干等</div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+          <div class="step-row highlight"><div class="step-time">42-48<span class="dur">6min</span></div><div class="step-body"><div class="step-name"><span class="emo">📊</span>投屏纪要 · 哇塞时刻 #1</div><div class="step-desc">投屏给客户看 9 章节,过一遍,让老板校对"对对对就是这个意思",错的当场改</div></div><div class="step-dur-tag t-screen">高光</div></div>
+          <div class="step-row ai-row"><div class="step-time">48-50<span class="dur">2min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 3 作战手册生成</div><div class="step-desc">你告诉 AI"最低成交 X 万"。<span class="fill">填充:让老板介绍同行情况 / 上洗手间</span></div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+          <div class="step-row highlight"><div class="step-time">50-75<span class="dur">25min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎯</span>深度提问(阶段 3 作战手册)</div><div class="step-desc">屏幕对自己打开<span class="hl">作战手册</span>,按 6-9 题节奏深挖,走 A/B/C 线;老板答的关键词敲进 textarea;结束导出手记</div></div><div class="step-dur-tag t-talk">核心</div></div>
+          <div class="step-row ai-row"><div class="step-time">75-78<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 4 成果页生成</div><div class="step-desc">把手记丢给 AI。<span class="fill">填充:讲对标案例(安克)</span> ← 最重要,预热"离 AI 更近一步"心理</div></div><div class="step-dur-tag t-ai">AI 3min</div></div>
+          <div class="step-row highlight"><div class="step-time">78-87<span class="dur">9min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎨</span>投屏成果页 · 打单关键一击</div><div class="step-desc">投屏 as-is / 矩阵 SVG / to-be / 第一个 Skill 推荐;<span class="hl">让老板在矩阵上自己说"我在这,想去那"</span>;算账时刻</div></div><div class="step-dur-tag t-screen">高光</div></div>
+          <div class="step-row"><div class="step-time">87-90<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">✅</span>收尾共识</div><div class="step-desc">确认下一步,要对接人微信,承诺当天发问卷</div></div><div class="step-dur-tag t-other">收尾</div></div>
+          <div class="step-row ai-row"><div class="step-time">会后<span class="dur">30min 内</span></div><div class="step-body"><div class="step-name"><span class="emo">📝</span>阶段 5 问卷发送</div><div class="step-desc">趁客户印象热,AI 生成问卷发给客户,客户 3 分钟填完</div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+        </div>
+      </div>
+
+      <!-- 60min 时间轴 -->
+      <div data-mode-show="m60" style="display:none">
+        <div class="timeline-wrap">
+          <div class="timeline-header">
+            <div class="tl-title">🟡 60 分钟压缩版时间轴</div>
+            <div class="tl-total">总计 60min · 原则:保投屏成果页,砍题量</div>
+          </div>
+          <div class="timeline-bar">
+            <div class="tl-seg warm" style="flex:3" title="0-3 开场"><div class="tl-label">暖</div><div class="tl-min">3'</div></div>
+            <div class="tl-seg warm" style="flex:2" title="3-5 铺垫"><div class="tl-label">铺</div><div class="tl-min">2'</div></div>
+            <div class="tl-seg talk" style="flex:20" title="5-25 广度提问(只问 B+C)">
+              <div class="tl-label">🎙 广度(B+C)</div><div class="tl-min">20'</div>
+            </div>
+            <div class="tl-seg ai-wait" style="flex:2" title="25-27 AI 出纪要"><div class="tl-label">⚡</div><div class="tl-min">2'</div></div>
+            <div class="tl-seg screen" style="flex:3" title="27-30 快速校对纪要"><div class="tl-label">📊 纪要</div><div class="tl-min">3'</div></div>
+            <div class="tl-seg ai-wait" style="flex:2" title="30-32 AI 出作战手册"><div class="tl-label">⚡</div><div class="tl-min">2'</div></div>
+            <div class="tl-seg talk2" style="flex:15" title="32-47 深度提问(只问 4 题)">
+              <div class="tl-label">🎯 深度(4 题)</div><div class="tl-min">15'</div>
+            </div>
+            <div class="tl-seg ai-wait" style="flex:3" title="47-50 AI 出成果页"><div class="tl-label">⚡</div><div class="tl-min">3'</div></div>
+            <div class="tl-seg screen2" style="flex:7" title="50-57 投屏成果(矩阵+Skill)">
+              <div class="tl-label">🎨 投屏成果</div><div class="tl-min">7'</div>
+            </div>
+            <div class="tl-seg end" style="flex:3" title="57-60 收尾"><div class="tl-label">收尾</div><div class="tl-min">3'</div></div>
+          </div>
+          <div class="tl-legend">
+            <div class="lg"><span class="dot warm"></span>暖场/收尾</div>
+            <div class="lg"><span class="dot talk"></span>广度提问(砍到 B+C)</div>
+            <div class="lg"><span class="dot ai-wait"></span>AI 处理</div>
+            <div class="lg"><span class="dot screen"></span>投屏纪要(快校对)</div>
+            <div class="lg"><span class="dot talk2"></span>深度提问(只 4 题)</div>
+            <div class="lg"><span class="dot screen2"></span>投屏成果(只矩阵+Skill)</div>
+          </div>
+        </div>
+
+        <div class="step-table">
+          <div class="step-row"><div class="step-time">0-3<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">🤝</span>极简寒暄</div><div class="step-desc">砍到 3 分钟</div></div><div class="step-dur-tag t-other">开场</div></div>
+          <div class="step-row"><div class="step-time">3-5<span class="dur">2min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎙</span>开录音 + 一句话过方向</div><div class="step-desc">不展开客户版清单,口头提"我们聊 6 个方向"就够</div></div><div class="step-dur-tag t-other">铺垫</div></div>
+          <div class="step-row highlight"><div class="step-time">5-25<span class="dur">20min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎙</span>广度提问(只问 B 痛点 + C 数字)</div><div class="step-desc"><span class="hl">砍掉 A/D/E/F 四类</span>,只深挖<strong>最卡的事</strong>和<strong>具体数字</strong>,这是后面算账的底子</div></div><div class="step-dur-tag t-talk">核心</div></div>
+          <div class="step-row ai-row"><div class="step-time">25-27<span class="dur">2min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 2 纪要生成</div><div class="step-desc"><span class="fill">填充:倒水</span></div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+          <div class="step-row highlight"><div class="step-time">27-30<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">📊</span>投屏纪要快速校对</div><div class="step-desc">9 章节快扫,不逐条过,只关注痛点和数据卡</div></div><div class="step-dur-tag t-screen">高光</div></div>
+          <div class="step-row ai-row"><div class="step-time">30-32<span class="dur">2min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 3 作战手册生成</div><div class="step-desc"><span class="fill">填充:老板自述同行情况</span></div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+          <div class="step-row highlight"><div class="step-time">32-47<span class="dur">15min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎯</span>深度提问(只问 4 题)</div><div class="step-desc"><span class="hl">主推线 3 题 + C 启动线 1 题</span>。砍掉非主推线的探索题</div></div><div class="step-dur-tag t-talk">核心</div></div>
+          <div class="step-row ai-row"><div class="step-time">47-50<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">⚡</span>阶段 4 成果页生成</div><div class="step-desc"><span class="fill">填充:讲对标案例</span></div></div><div class="step-dur-tag t-ai">AI 3min</div></div>
+          <div class="step-row highlight"><div class="step-time">50-57<span class="dur">7min</span></div><div class="step-body"><div class="step-name"><span class="emo">🎨</span>投屏成果(只矩阵 + 第一个 Skill)</div><div class="step-desc">省略 to-be 铺陈,直接展示<span class="hl">矩阵定位</span>和<span class="hl">推荐 Skill</span>,算账</div></div><div class="step-dur-tag t-screen">高光</div></div>
+          <div class="step-row"><div class="step-time">57-60<span class="dur">3min</span></div><div class="step-body"><div class="step-name"><span class="emo">✅</span>收尾</div><div class="step-desc">要微信,承诺问卷</div></div><div class="step-dur-tag t-other">收尾</div></div>
+          <div class="step-row ai-row"><div class="step-time">会后<span class="dur">30min 内</span></div><div class="step-body"><div class="step-name"><span class="emo">📝</span>阶段 5 问卷</div><div class="step-desc">不变</div></div><div class="step-dur-tag t-ai">AI 2min</div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="archive">
+      <div class="sec-head"><h2>📁 档案串联机制</h2><span class="tip">所有阶段共用</span></div>
+      <div class="archive-box">
+        <div class="ico">🗂</div>
+        <div>
+          <h3>每个客户 = 一份档案,贯穿 5 个阶段</h3>
+          <p>档案路径:<code>agent_output/客户档案/&lt;简称&gt;.md</code>。阶段 1 新建,阶段 2-5 每阶段都<strong>先读 → 追加</strong>,你不用每次交代背景。产出统一在 <code>agent_output/&lt;简称&gt;/</code>,按日期后缀分版。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s1">
+      <div class="sec-head"><h2>阶段 1 · 会前准备</h2><span class="tip">见客户之前 1-2 分钟</span></div>
+      <div class="stage-card">
+        <div class="stage-header s1">
+          <div class="stage-num">1</div>
+          <div class="stage-title"><div class="t">会前录入 + 生成 2 份清单</div><div class="when">时机:见客户前(在车里/办公室) · 触发:「客户洽谈 会前」</div></div>
+          <div class="stage-time">⏱ AI 1-2min</div>
+        </div>
+        <div class="stage-body">
+          <div class="col">
+            <div class="role-block user">
+              <span class="role-tag">👤 你</span>
+              <ul>
+                <li>给一个客户简称</li>
+                <li>1-2 分钟口述:公司 / 关键人 / 认知 / 这次目标</li>
+                <li>AI 给 A/B/C 走线预判后,选一个或改</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="role-block ai">
+              <span class="role-tag">🤖 AI</span>
+              <ul>
+                <li>归档到 4 维度,关键空白才补问</li>
+                <li>预判走 A/B/C 哪条线 + 给 A/B/C 选项</li>
+                <li>定制生成 2 份清单 HTML</li>
+              </ul>
+            </div>
+          </div>
+          <div class="outputs">
+            <div class="outputs-label">产出 3 份</div>
+            <div class="output-item"><div class="of-ico">📄</div><div><span class="of-path">档案/&lt;简称&gt;.md</span><div class="of-desc">后续 4 阶段的底座</div></div></div>
+            <div class="output-item"><div class="of-ico">📱</div><div><span class="of-path">&lt;简称&gt;/沟通清单_客户版_&lt;日期&gt;.html</span><div class="of-desc">会议 5-10 分钟投屏 + 铺垫用。6 大方向一句话介绍</div></div></div>
+            <div class="output-item"><div class="of-ico">📋</div><div><span class="of-path">&lt;简称&gt;/沟通清单_顾问版_&lt;日期&gt;.html</span><div class="of-desc">会议 10-40 分钟广度提问用。A-F 18 题 + G 临时加题 + textarea 实时记 + 导出 MD</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <div class="sec-head"><h2>阶段 2 · 纪要</h2><span class="tip">会议中途:广度提问后</span></div>
+      <div class="stage-card">
+        <div class="stage-header s2">
+          <div class="stage-num">2</div>
+          <div class="stage-title"><div class="t">转录+手记 → 结构化纪要</div><div class="when">时机:<span data-mode-show="m90">90 版 40-42min</span><span data-mode-show="m60" style="display:none">60 版 25-27min</span> · 触发:粘转录说「出纪要」</div></div>
+          <div class="stage-time">⏱ AI 1-2min</div>
+        </div>
+        <div class="stage-body">
+          <div class="col">
+            <div class="role-block user">
+              <span class="role-tag">👤 你</span>
+              <ul>
+                <li>粘转录文本 + 顾问备忘 MD</li>
+                <li>生成期间填充动作:倒水 / 看办公室</li>
+                <li>生成后<strong>投屏给客户</strong>看,让他校对</li>
+              </ul>
+            </div>
+            <div class="role-block client">
+              <span class="role-tag">🧑‍💼 客户</span>
+              <ul>
+                <li>校对 9 章节,说"对对对" = <strong>哇塞时刻 #1</strong></li>
+                <li>错的当场改,加强信任</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="role-block ai">
+              <span class="role-tag">🤖 AI</span>
+              <ul>
+                <li>读档案 → 用备忘校准转录识别错的数字/人名</li>
+                <li>生成 9 章节 HTML,每卡挂客户原话</li>
+                <li>关键数据 12 卡点击展开完整原话</li>
+                <li>追加要点到客户档案</li>
+              </ul>
+            </div>
+          </div>
+          <div class="outputs">
+            <div class="outputs-label">产出 1 份</div>
+            <div class="output-item"><div class="of-ico">📊</div><div><span class="of-path">&lt;简称&gt;/纪要_&lt;日期&gt;.html</span><div class="of-desc">9 章节(参会/业务/痛点/已试/数据/归类/不做/疑虑/共识)。原话密度高,AI 事实蓝色竖条 vs 客户原话米黄衬线斜体</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s3">
+      <div class="sec-head"><h2>阶段 3 · 作战手册</h2><span class="tip">会议中途:投屏纪要后</span></div>
+      <div class="stage-card">
+        <div class="stage-header s3">
+          <div class="stage-num">3</div>
+          <div class="stage-title"><div class="t">纪要+备忘 → 现场作战手册(只给顾问看)</div><div class="when">时机:<span data-mode-show="m90">90 版 48-50min</span><span data-mode-show="m60" style="display:none">60 版 30-32min</span> · 触发:告诉 AI「最低成交 X 万」</div></div>
+          <div class="stage-time">⏱ AI 2-3min</div>
+        </div>
+        <div class="stage-body">
+          <div class="col">
+            <div class="role-block user">
+              <span class="role-tag">👤 你</span>
+              <ul>
+                <li>告诉 AI 最低成交目标</li>
+                <li>生成期间填充:让老板介绍同行 / 小憩</li>
+                <li>屏幕对自己,按 6-9 题节奏深挖</li>
+                <li>结束导出手记 MD</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="role-block ai">
+              <span class="role-tag">🤖 AI</span>
+              <ul>
+                <li>沿 A/B/C 线生 6-9 题</li>
+                <li>每题带:原话引子+角度+反应+追问+目的+线号</li>
+                <li>HTML:左侧侧栏常驻(走线/底线三档/切换信号/麻烦应对)+ 右侧聚焦单题 + textarea 记答</li>
+              </ul>
+            </div>
+          </div>
+          <div class="outputs">
+            <div class="outputs-label">产出 1 份</div>
+            <div class="output-item"><div class="of-ico">⚔️</div><div><span class="of-path">&lt;简称&gt;/作战手册_&lt;日期&gt;.html</span><div class="of-desc"><strong>只给顾问看,不投屏</strong>。屏幕对自己,←→ 键盘切题,展开战术 ▼ 看深层,textarea 记客户答</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <div class="sec-head"><h2>阶段 4 · 成果页</h2><span class="tip">打单关键一击</span></div>
+      <div class="stage-card">
+        <div class="stage-header s4">
+          <div class="stage-num">4</div>
+          <div class="stage-title"><div class="t">as-is/to-be 诊断 + 投入回报矩阵</div><div class="when">时机:<span data-mode-show="m90">90 版 75-78min</span><span data-mode-show="m60" style="display:none">60 版 47-50min</span> · 触发:粘手记说「出成果页」</div></div>
+          <div class="stage-time">⏱ AI 2-3min</div>
+        </div>
+        <div class="stage-body">
+          <div class="col">
+            <div class="role-block user">
+              <span class="role-tag">👤 你</span>
+              <ul>
+                <li>粘手记 MD</li>
+                <li>生成期间填充:<strong>讲对标案例(安克)</strong>,预热"离 AI 更近一步"心理 ← 最重要</li>
+                <li>投屏给客户,让老板在矩阵上自己说"我在这,想去那"</li>
+              </ul>
+            </div>
+            <div class="role-block client">
+              <span class="role-tag">🧑‍💼 客户</span>
+              <ul>
+                <li>接收诊断页</li>
+                <li>会后<strong>反复看、转合伙人看</strong></li>
+                <li>决定是否买单</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="role-block ai">
+              <span class="role-tag">🤖 AI</span>
+              <ul>
+                <li><strong>⚠️ 硬约束</strong>:先查手记每题有无客户回答,缺 → 主动问,不强行生成</li>
+                <li>定位矩阵位置(当前红点)</li>
+                <li>推荐第一个 Skill(1-3 万区间,精准命中痛点,有产品化想象)</li>
+                <li>画 to-be:降本层 + 增长层(B 线伏笔)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="outputs">
+            <div class="outputs-label">产出 1 份</div>
+            <div class="output-item"><div class="of-ico">🎯</div><div><span class="of-path">&lt;简称&gt;/成果_&lt;日期&gt;.html</span><div class="of-desc">顶部元数据 / as-is / 矩阵 SVG / to-be / 第一步建议 / 顾问信息。围绕<strong>这一家</strong>客户具体业务说话</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s5">
+      <div class="sec-head"><h2>阶段 5 · 决策问卷</h2><span class="tip">会后 30 分钟内</span></div>
+      <div class="stage-card">
+        <div class="stage-header s5">
+          <div class="stage-num">5</div>
+          <div class="stage-title"><div class="t">7 题问卷 · 填的过程 = 自我说服</div><div class="when">时机:会后 30 分钟内 · 触发:「生成会后问卷」</div></div>
+          <div class="stage-time">⏱ AI 1-2min</div>
+        </div>
+        <div class="stage-body">
+          <div class="col">
+            <div class="role-block user">
+              <span class="role-tag">👤 你</span>
+              <ul>
+                <li>档案+纪要+成果 AI 自动读</li>
+                <li>生成后复制到飞书/腾讯问卷发</li>
+                <li>趁客户印象热,会后当天发出</li>
+              </ul>
+            </div>
+            <div class="role-block client">
+              <span class="role-tag">🧑‍💼 客户</span>
+              <ul>
+                <li>3 分钟填完 7 题</li>
+                <li>选项全是认得的具体场景,<strong>填=自我说服</strong></li>
+                <li>顾虑题暴露真实阻力</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="role-block ai">
+              <span class="role-tag">🤖 AI</span>
+              <ul>
+                <li>7 题:痛点复盘 / 首个 Skill(⭐主推) / 定位(内/外/先内后外) / 验收标准 / 时间窗 / 决策配合 / 唯一顾虑</li>
+                <li>选项全用客户行业场景,不用通用模板</li>
+                <li>顾虑选项基于现场暗信号(皱眉头那一刻)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="outputs">
+            <div class="outputs-label">产出 1 份</div>
+            <div class="output-item"><div class="of-ico">📝</div><div><span class="of-path">&lt;简称&gt;/问卷_&lt;日期&gt;.md</span><div class="of-desc">Markdown,直接复制到飞书/腾讯问卷。回填后你清楚下次带什么</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy">
+      <div class="sec-head"><h2>🧭 贯穿所有阶段的四件事</h2><span class="tip">每次产出都要服务这四件事</span></div>
+      <div class="three-grid">
+        <div class="three-card psych">
+          <div class="tc-title"><span class="emoji">🧠</span>三种客户心理</div>
+          <ul>
+            <li><strong>算账</strong>:让老板自己对比 AI 投入 vs 员工年薪</li>
+            <li><strong>眼前一亮</strong>:顶部元数据 + 原话引用,"AI 真听懂了"</li>
+            <li><strong>离 AI 更近一步</strong>:留"先内用 → 产品化 → 第二曲线"路径</li>
+          </ul>
+        </div>
+        <div class="three-card line">
+          <div class="tc-title"><span class="emoji">🎯</span>三条销售线</div>
+          <ul>
+            <li><strong>A 降本线</strong>:信号=招不到人/人贵/加班</li>
+            <li><strong>B 增长线</strong>:信号=同行/扩张/新业务</li>
+            <li><strong>C 启动线</strong>:信号=心动/怎么开始/多少钱</li>
+            <li>顾问私聊直白讨论,<strong>客户产出绝不出现字眼</strong></li>
+          </ul>
+        </div>
+        <div class="three-card forbid">
+          <div class="tc-title"><span class="emoji">🚫</span>客户产出禁区</div>
+          <ul>
+            <li>不出现"销售/成交/客单价/话术"</li>
+            <li>不堆通用 AI 鸡汤</li>
+            <li>不编客户没说过的痛点和数字</li>
+            <li>纪要不做心理断言("这说明/他心动了")</li>
+          </ul>
+        </div>
+        <div class="three-card case">
+          <div class="tc-title"><span class="emoji">📚</span>案例驱动 + 标杆驱动(贯穿 5 阶段)</div>
+          <ul>
+            <li><strong>🤖 自动流</strong>:阶段 1 AI 自动扫库 + WebSearch 补冷门 → 出快速拍板面板 → 你 10 秒选一次 → 阶段 2-5 全自动继承,<strong>不用手动翻库</strong></li>
+            <li><strong>三类数据源</strong>:自家素材(脱敏包装)+ 外部公开标杆(预置 10 个)+ WebSearch 实时兜底</li>
+            <li><strong>痛点维度匹配</strong>,行业不同没关系,痛点对上就行</li>
+            <li>阶段 2:纪要痛点带「💡 可讲案例」tag</li>
+            <li>阶段 3:作战手册侧栏「📚 今日可讲案例」常驻区</li>
+            <li>阶段 4:Skill 推荐旁带 1-2 张案例卡(<strong>合适为主</strong>,不硬性双源)+ 联动 Skill 库挑可交付的</li>
+            <li>阶段 5:选项带案例后缀 + 第 8 题深挖钩子</li>
+            <li><strong>WebSearch 硬约束</strong>:必带来源链接,不瞎编</li>
+          </ul>
+          <a href="knowledge/案例与标杆库/INDEX.html" target="_blank" style="display:inline-block;margin-top:8px;font-size:12px;color:#0e7490;text-decoration:none;padding:4px 10px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:6px">📚 打开案例与标杆库(录入/熟悉弹药用,非打单必需)</a>
+        </div>
+      </div>
+    </section>
+    <footer>客户洽谈 Skill · FLOW 可视化索引 · 2026-05 更新</footer>
+  </main>
+</div>
+<script>
+  const nav = document.querySelectorAll('aside a');
+  nav.forEach(a=>a.addEventListener('click',()=>{nav.forEach(x=>x.classList.remove('active'));a.classList.add('active');document.querySelector('aside').classList.remove('open');}));
+  const sections = document.querySelectorAll('section[id]');
+  const io = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});},{rootMargin:'-30% 0px -60% 0px'});
+  sections.forEach(s=>io.observe(s));
+
+  function setMode(m){
+    document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+    document.querySelectorAll('[data-mode-show]').forEach(el=>{
+      el.style.display = el.dataset.modeShow===m ? '' : 'none';
+    });
+    try{localStorage.setItem('flow_mode',m);}catch(e){}
+  }
+  window.addEventListener('DOMContentLoaded',()=>{
+    let m = 'm90';
+    try{m = localStorage.getItem('flow_mode') || 'm90';}catch(e){}
+    setMode(m);
+  });
+</script>
+</body>
+</html>

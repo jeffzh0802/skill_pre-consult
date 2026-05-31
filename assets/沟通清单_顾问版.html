@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>顾问沟通清单 · 现场备忘</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#1a1a1a;line-height:1.6;font-size:15px}
+
+  /* 顶部工具栏 sticky */
+  .toolbar{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 12px rgba(15,23,42,.3);flex-wrap:wrap}
+  .toolbar .brand{font-weight:700;font-size:15px;letter-spacing:.3px}
+  .toolbar .brand .sub{font-weight:400;font-size:12px;opacity:.65;margin-left:8px}
+  .toolbar .status{font-size:12px;color:#cbd5e1;margin-left:auto;display:flex;gap:14px;align-items:center}
+  .toolbar .status .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:5px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .toolbar button{background:#3b82f6;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s}
+  .toolbar button:hover{background:#2563eb}
+  .toolbar button.ghost{background:transparent;border:1px solid #334155;color:#cbd5e1}
+  .toolbar button.ghost:hover{background:#1e293b}
+  .toolbar button.danger{background:#7f1d1d}
+  .toolbar button.danger:hover{background:#991b1b}
+
+  .wrap{max-width:960px;margin:0 auto;padding:26px 22px 80px}
+
+  /* 客户信息条 */
+  .client-bar{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:24px;border:1px solid #e2e8f0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .client-bar label{font-size:12px;color:#64748b;margin-right:6px;letter-spacing:.3px}
+  .client-bar input{padding:6px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13.5px;background:#fafbfc;font-family:inherit}
+  .client-bar input:focus{outline:none;border-color:#3b82f6;background:#fff}
+
+  /* 章节大类导航 pills */
+  .nav-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:58px;z-index:40;background:#f5f6fa;padding:12px 0;border-bottom:1px solid #e2e8f0}
+  .nav-pill{padding:8px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;font-size:13px;cursor:pointer;color:#475569;text-decoration:none;transition:all .15s;font-weight:500}
+  .nav-pill:hover{border-color:#3b82f6;color:#1e3a8a}
+  .nav-pill.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+  .nav-pill .n{margin-right:4px;opacity:.8}
+
+  /* 大类 section */
+  .cat{margin-bottom:36px;scroll-margin-top:130px}
+  .cat-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:14px 18px;background:linear-gradient(90deg,#1e3a8a,#3b82f6);border-radius:12px;color:#fff}
+  .cat-head .cat-num{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0}
+  .cat-head .cat-title{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .cat-head .cat-hint{font-size:12.5px;opacity:.85;margin-left:auto;font-weight:400}
+
+  /* 问题卡 — 大字显眼 */
+  .q{background:#fff;border-radius:12px;padding:20px 22px;margin-bottom:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  .q-title{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:6px;line-height:1.45}
+  .q-title .q-id{display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-right:8px;letter-spacing:.5px;vertical-align:2px}
+  .q-hint{font-size:13px;color:#64748b;margin-bottom:12px;font-style:italic}
+  .q-hint::before{content:"💭 ";font-style:normal}
+
+  /* textarea 备忘 */
+  .memo-wrap{position:relative}
+  textarea.memo{width:100%;min-height:64px;padding:12px 14px;border:1.5px dashed #cbd5e1;border-radius:8px;font-size:14.5px;font-family:inherit;line-height:1.6;color:#0f172a;background:#fafbfc;resize:vertical;transition:all .15s}
+  textarea.memo::placeholder{color:#94a3b8;font-style:italic}
+  textarea.memo:focus{outline:none;border-color:#3b82f6;border-style:solid;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.08)}
+  textarea.memo.filled{border-color:#10b981;border-style:solid;background:#f0fdf4}
+
+  .memo-count{position:absolute;right:10px;bottom:8px;font-size:11px;color:#94a3b8;pointer-events:none}
+
+  /* 保存提示 */
+  .save-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .3s;z-index:100}
+  .save-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* 进度条 */
+  .progress-bar{height:3px;background:#e2e8f0;border-radius:2px;overflow:hidden;margin-top:10px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#10b981);width:0%;transition:width .3s}
+
+  /* 自定义类 G */
+  #cat-g .cat-head{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+  .q.custom{position:relative;border:1.5px dashed #c4b5fd;background:#fafaff}
+  .q.custom .q-title{display:flex;align-items:center;gap:8px}
+  .q.custom input.custom-title{flex:1;font-size:17px;font-weight:700;padding:8px 10px;border:1px solid transparent;border-radius:6px;color:#0f172a;background:transparent;font-family:inherit;transition:all .15s;min-width:0}
+  .q.custom input.custom-title:focus{outline:none;border-color:#a855f7;background:#fff;box-shadow:0 0 0 3px rgba(168,85,247,.1)}
+  .q.custom input.custom-title::placeholder{color:#a78bfa;font-weight:500}
+  .q.custom .q-id{background:#ede9fe;color:#6d28d9;flex-shrink:0}
+  .q.custom .del-btn{background:transparent;border:1px solid #fecaca;color:#dc2626;padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;flex-shrink:0;transition:all .15s;font-family:inherit}
+  .q.custom .del-btn:hover{background:#fef2f2;border-color:#dc2626}
+  .add-custom{width:100%;padding:14px;background:#fff;border:2px dashed #c4b5fd;border-radius:12px;color:#7c3aed;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+  .add-custom:hover{background:#f5f3ff;border-color:#7c3aed}
+  .custom-empty-tip{text-align:center;color:#94a3b8;font-size:13px;padding:20px;font-style:italic}
+
+  @media (max-width:640px){
+    .toolbar{padding:12px 14px}
+    .toolbar .status{width:100%;margin-left:0;justify-content:space-between}
+    .wrap{padding:18px 14px 60px}
+    .cat-head{padding:12px 14px}
+    .cat-head .cat-title{font-size:17px}
+    .q{padding:16px 16px}
+    .q-title{font-size:16px}
+    .nav-pills{top:92px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="brand">📋 顾问沟通清单 <span class="sub">现场备忘 + 录音辅助</span></div>
+  <div class="status">
+    <span><span class="dot"></span>自动保存中</span>
+    <span id="progress-txt">0 / 18</span>
+    <button class="ghost" onclick="exportMemo()">📤 导出 MD</button>
+    <button class="ghost" onclick="copyMemo()">📋 复制全文</button>
+    <button class="danger" onclick="clearMemo()">🗑 清空</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="client-bar">
+    <div><label>客户</label><input id="meta-client" placeholder="公司简称" /></div>
+    <div><label>日期</label><input id="meta-date" type="date" /></div>
+    <div><label>对接人</label><input id="meta-contact" placeholder="姓名/角色" /></div>
+    <div style="flex:1;min-width:200px"><label>会议目标</label><input id="meta-goal" placeholder="这次最想拿到什么" style="width:calc(100% - 70px)" /></div>
+  </div>
+
+  <div class="nav-pills">
+    <a class="nav-pill active" href="#cat-a" data-cat="cat-a"><span class="n">A</span>基础信息</a>
+    <a class="nav-pill" href="#cat-b" data-cat="cat-b"><span class="n">B</span>痛点场景</a>
+    <a class="nav-pill" href="#cat-c" data-cat="cat-c"><span class="n">C</span>具体数字</a>
+    <a class="nav-pill" href="#cat-d" data-cat="cat-d"><span class="n">D</span>已尝试</a>
+    <a class="nav-pill" href="#cat-e" data-cat="cat-e"><span class="n">E</span>期望</a>
+    <a class="nav-pill" href="#cat-f" data-cat="cat-f"><span class="n">F</span>决策链</a>
+    <a class="nav-pill" href="#cat-g" data-cat="cat-g" style="background:#f5f3ff;border-color:#c4b5fd;color:#7c3aed"><span class="n">G</span>自定义 <span id="custom-count" style="opacity:.7;margin-left:3px">(0)</span></a>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <!-- A. 基础信息 -->
+  <section class="cat" id="cat-a">
+    <div class="cat-head">
+      <div class="cat-num">A</div>
+      <div class="cat-title">基础信息</div>
+      <div class="cat-hint">搭台 · 理解客户在做什么</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">A1</span>业务是什么?主力业务线是哪条?</div>
+      <div class="q-hint">让老板用自己的话说"我们是干嘛的",别堵死他的表达</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="a1" placeholder="记录客户原话关键词:行业 / 主营 / 哪条是现金牛"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">A2</span>团队是怎么搭的?多少人、分布在哪?</div>
+      <div class="q-hint">规模 + 地理分布 → 影响培训形式、工具部署</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="a2" placeholder="总人数 / 各地团队 / 核心部门"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">A3</span>今年有什么扩张或转型目标?</div>
+      <div class="q-hint">抓年度关键词:开店 / 新市场 / 新品类 / 翻倍</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="a3" placeholder="具体数字目标 + 时间点"></textarea></div>
+    </div>
+  </section>
+
+  <!-- B. 痛点场景 -->
+  <section class="cat" id="cat-b">
+    <div class="cat-head">
+      <div class="cat-num">B</div>
+      <div class="cat-title">痛点场景</div>
+      <div class="cat-hint">核心 · 让老板说出最卡的那些事</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">B1</span>每天/每周,最卡你们的是哪件事?</div>
+      <div class="q-hint">不要问"有什么痛点",这太抽象。问"最卡"让他举具体场景</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="b1" placeholder="具体场景 + 客户原话(越口语越好)"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">B2</span>老板自己还在做什么本该下放的事?</div>
+      <div class="q-hint">老板时间黑洞 = 最贵的痛点,他自己会有切身感受</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="b2" placeholder="哪些事老板还在亲自干 / 为什么下放不了"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">B3</span>员工经常抱怨哪些重复劳动?</div>
+      <div class="q-hint">员工视角的痛点,老板不一定感知到,但最适合 AI 替代</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="b3" placeholder="哪些岗位 / 哪些动作 / 每次多少时间"></textarea></div>
+    </div>
+  </section>
+
+  <!-- C. 具体数字 -->
+  <section class="cat" id="cat-c">
+    <div class="cat-head">
+      <div class="cat-num">C</div>
+      <div class="cat-title">具体数字</div>
+      <div class="cat-hint">算账 · 让老板自己把账算出来</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">C1</span>那件最卡的事,现在几个人在做?年薪多少?</div>
+      <div class="q-hint">直接问人数 × 年薪,让他自己说出总成本</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="c1" placeholder="岗位 / 人数 / 月薪 / 12 个月总成本"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">C2</span>单次要耗多少工时?一年累计多少?</div>
+      <div class="q-hint">单次 × 年频次 = 年工时,跟 C1 组合就是完整人力账</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="c2" placeholder="每次 X 小时/天 × 年 Y 次 = 年 Z 工时"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">C3</span>出错/漏掉/返工的代价是多少?</div>
+      <div class="q-hint">质量成本 ≠ 人力成本,有些客户对这条更敏感(合规、品牌、客户流失)</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="c3" placeholder="出错频次 / 单次损失 / 最惨一次是怎么样"></textarea></div>
+    </div>
+  </section>
+
+  <!-- D. 已尝试 -->
+  <section class="cat" id="cat-d">
+    <div class="cat-head">
+      <div class="cat-num">D</div>
+      <div class="cat-title">已尝试的方案</div>
+      <div class="cat-hint">避坑 · 搞清楚哪些路已经走不通</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">D1</span>之前用过哪些 AI 工具或自动化方案?</div>
+      <div class="q-hint">列出具体工具名(Coze/豆包/酷家乐/火山),避免重复推荐</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="d1" placeholder="工具名 / 用多久 / 当前还在用吗"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">D2</span>为什么没用下去?卡在哪?</div>
+      <div class="q-hint">挖失败根因:不贴业务 / 学习成本高 / 效果不稳 / 人不配合</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="d2" placeholder="失败点 + 客户原话"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">D3</span>公司内部有没有人自己在搭 AI?</div>
+      <div class="q-hint">有内部搞手 = 你有同盟 + 落地更快;没有 = 培训更重要</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="d3" placeholder="谁 / 什么背景 / 搭到什么程度"></textarea></div>
+    </div>
+  </section>
+
+  <!-- E. 期望 -->
+  <section class="cat" id="cat-e">
+    <div class="cat-head">
+      <div class="cat-num">E</div>
+      <div class="cat-title">期望</div>
+      <div class="cat-hint">画像 · 让老板描述理想状态</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">E1</span>理想状态是什么?半年后希望公司哪里不一样?</div>
+      <div class="q-hint">to-be 画像的输入,越具体越好(人少了/效率翻倍/多开几家店)</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="e1" placeholder="半年后的具体画面"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">E2</span>同行或对标公司里,有谁做得好?</div>
+      <div class="q-hint">对标对象透露野心 + 价值感;行业/跨行都问</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="e2" placeholder="对标公司名 / 学什么 / 什么最打动他"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">E3</span>愿意投入多少去换这个结果?</div>
+      <div class="q-hint">预算区间,别直接问"预算",问"愿意投入"更不敏感</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="e3" placeholder="金额区间 / 分几期 / 对应什么成果"></textarea></div>
+    </div>
+  </section>
+
+  <!-- F. 决策链 -->
+  <section class="cat" id="cat-f">
+    <div class="cat-head">
+      <div class="cat-num">F</div>
+      <div class="cat-title">决策链</div>
+      <div class="cat-hint">推动 · 搞清楚谁拍板、下一步怎么走</div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">F1</span>谁拍板?老板一个人还是需要会签?</div>
+      <div class="q-hint">决策结构直接决定下次带什么材料、推动节奏</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="f1" placeholder="拍板人 / 会签方 / 董事会"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">F2</span>今天一起来的是谁?各自在这件事里的角色?</div>
+      <div class="q-hint">现场同行人是"盟友 / 评委 / 执行者",角色判断影响现场提问对象</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="f2" placeholder="每个人姓名 + 岗位 + 态度"></textarea></div>
+    </div>
+
+    <div class="q">
+      <div class="q-title"><span class="q-id">F3</span>没来的关键人是谁?要不要下次拉上?</div>
+      <div class="q-hint">关键关系人不在场 = 决策悬空,提前识别、提议下次一起</div>
+      <div class="memo-wrap"><textarea class="memo" data-key="f3" placeholder="谁没来 / 为什么重要 / 下次怎么拉"></textarea></div>
+    </div>
+  </section>
+
+  <!-- G. 自定义 -->
+  <section class="cat" id="cat-g">
+    <div class="cat-head">
+      <div class="cat-num">G</div>
+      <div class="cat-title">自定义问题</div>
+      <div class="cat-hint">现场灵机一动 · 临时追问都记这里</div>
+    </div>
+    <div id="custom-container">
+      <div class="custom-empty-tip" id="custom-empty">还没有自定义问题,点击下方按钮添加</div>
+    </div>
+    <button class="add-custom" onclick="addCustomQ()">＋ 添加临时问题</button>
+  </section>
+
+</div>
+
+<div class="save-toast" id="save-toast">✓ 已保存到本地</div>
+
+<script>
+  const STORAGE_KEY = 'consult_memo_v2';
+  const metaIds = ['meta-client','meta-date','meta-contact','meta-goal'];
+
+  let customSeq = 0;
+
+  function loadAll(){
+    try{
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      metaIds.forEach(id=>{ if(data[id]) document.getElementById(id).value = data[id]; });
+      document.querySelectorAll('textarea.memo[data-builtin="1"]').forEach(t=>{
+        const k = t.dataset.key;
+        if(data[k]){ t.value = data[k]; t.classList.add('filled'); updateCount(t); }
+      });
+      if(Array.isArray(data.custom)){
+        data.custom.forEach(c=>addCustomQ(c.title,c.memo,false));
+      }
+      if(!document.getElementById('meta-date').value){
+        document.getElementById('meta-date').value = new Date().toISOString().slice(0,10);
+      }
+      updateProgress();
+    }catch(e){console.warn(e)}
+  }
+
+  let saveTimer;
+  function saveAll(){
+    const data = {custom:[]};
+    metaIds.forEach(id=>{ data[id] = document.getElementById(id).value; });
+    document.querySelectorAll('textarea.memo[data-builtin="1"]').forEach(t=>{
+      data[t.dataset.key] = t.value;
+    });
+    document.querySelectorAll('#custom-container .q.custom').forEach(q=>{
+      data.custom.push({
+        title: q.querySelector('input.custom-title').value,
+        memo: q.querySelector('textarea.memo').value
+      });
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    showToast();
+    updateProgress();
+  }
+
+  function debouncedSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveAll,500);}
+
+  function addCustomQ(title='', memo='', shouldSave=true){
+    customSeq++;
+    const container = document.getElementById('custom-container');
+    document.getElementById('custom-empty').style.display='none';
+    const idx = container.querySelectorAll('.q.custom').length + 1;
+    const wrap = document.createElement('div');
+    wrap.className = 'q custom';
+    wrap.dataset.seq = customSeq;
+    wrap.innerHTML = `
+      <div class="q-title">
+        <span class="q-id">G${idx}</span>
+        <input class="custom-title" placeholder="写下你的临时问题……" value="${escapeHtml(title)}" />
+        <button class="del-btn" title="删除此题">删除</button>
+      </div>
+      <div class="memo-wrap"><textarea class="memo" placeholder="记录客户回答 / 关键原话 / 你的判断"></textarea></div>
+    `;
+    container.appendChild(wrap);
+    const ti = wrap.querySelector('input.custom-title');
+    const ta = wrap.querySelector('textarea.memo');
+    const del = wrap.querySelector('.del-btn');
+    if(memo){ ta.value = memo; ta.classList.add('filled'); updateCount(ta); }
+    ti.addEventListener('input', debouncedSave);
+    ta.addEventListener('input',()=>{
+      ta.classList.toggle('filled', ta.value.trim().length>0);
+      updateCount(ta);
+      debouncedSave();
+    });
+    del.addEventListener('click',()=>{
+      if(!confirm('删除这道自定义问题?已记录的内容会一起删除。')) return;
+      wrap.remove();
+      renumberCustom();
+      if(document.querySelectorAll('#custom-container .q.custom').length===0){
+        document.getElementById('custom-empty').style.display='block';
+      }
+      saveAll();
+    });
+    if(shouldSave){ ti.focus(); saveAll(); }
+  }
+
+  function renumberCustom(){
+    document.querySelectorAll('#custom-container .q.custom').forEach((q,i)=>{
+      q.querySelector('.q-id').textContent = 'G'+(i+1);
+    });
+  }
+
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+  function showToast(){
+    const t = document.getElementById('save-toast');
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>t.classList.remove('show'), 1400);
+  }
+
+  function updateCount(t){
+    const wrap = t.parentElement;
+    let cnt = wrap.querySelector('.memo-count');
+    if(!cnt){ cnt = document.createElement('div'); cnt.className='memo-count'; wrap.appendChild(cnt); }
+    cnt.textContent = t.value.length ? `${t.value.length} 字` : '';
+  }
+
+  function updateProgress(){
+    const all = document.querySelectorAll('textarea.memo');
+    const filled = [...all].filter(t=>t.value.trim().length>0).length;
+    const pct = all.length ? (filled/all.length*100) : 0;
+    document.getElementById('progress-fill').style.width = pct+'%';
+    document.getElementById('progress-txt').textContent = `${filled} / ${all.length}`;
+    const customN = document.querySelectorAll('#custom-container .q.custom').length;
+    document.getElementById('custom-count').textContent = `(${customN})`;
+  }
+
+  function buildMarkdown(){
+    const client = document.getElementById('meta-client').value || '(未填)';
+    const date = document.getElementById('meta-date').value || '';
+    const contact = document.getElementById('meta-contact').value || '';
+    const goal = document.getElementById('meta-goal').value || '';
+    let md = `# ${client} · 沟通备忘 · ${date}\n\n`;
+    md += `- 对接人: ${contact}\n- 会议目标: ${goal}\n\n---\n\n`;
+    document.querySelectorAll('.cat').forEach(cat=>{
+      const catTitle = cat.querySelector('.cat-title').textContent.trim();
+      const qs = cat.querySelectorAll('.q');
+      if(qs.length===0) return;
+      md += `## ${catTitle}\n\n`;
+      qs.forEach(q=>{
+        const qId = q.querySelector('.q-id').textContent.trim();
+        let qTitleText;
+        const customInput = q.querySelector('input.custom-title');
+        if(customInput){
+          qTitleText = customInput.value.trim() || '(未填问题)';
+        } else {
+          qTitleText = q.querySelector('.q-title').textContent.replace(qId,'').trim();
+        }
+        const memo = q.querySelector('textarea.memo').value.trim();
+        md += `### ${qId} ${qTitleText}\n\n`;
+        md += memo ? `${memo}\n\n` : `_(未记录)_\n\n`;
+      });
+    });
+    return md;
+  }
+
+  function exportMemo(){
+    const md = buildMarkdown();
+    const blob = new Blob([md], {type:'text/markdown;charset=utf-8'});
+    const a = document.createElement('a');
+    const client = document.getElementById('meta-client').value || '客户';
+    const date = document.getElementById('meta-date').value || new Date().toISOString().slice(0,10);
+    a.href = URL.createObjectURL(blob);
+    a.download = `沟通备忘_${client}_${date}.md`;
+    a.click();
+  }
+
+  async function copyMemo(){
+    const md = buildMarkdown();
+    try{
+      await navigator.clipboard.writeText(md);
+      const t = document.getElementById('save-toast');
+      t.textContent = '✓ 已复制到剪贴板,可直接粘给 AI 出纪要';
+      showToast();
+      setTimeout(()=>{t.textContent='✓ 已保存到本地'}, 1800);
+    }catch(e){ alert('复制失败,请用导出 MD'); }
+  }
+
+  function clearMemo(){
+    if(!confirm('确认清空所有备忘?此操作不可恢复。')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('textarea.memo').forEach(t=>{t.value='';t.classList.remove('filled');updateCount(t);});
+    metaIds.forEach(id=>{document.getElementById(id).value='';});
+    document.querySelectorAll('#custom-container .q.custom').forEach(q=>q.remove());
+    document.getElementById('custom-empty').style.display='block';
+    document.getElementById('meta-date').value = new Date().toISOString().slice(0,10);
+    updateProgress();
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('textarea.memo').forEach(t=>t.dataset.builtin='1');
+    loadAll();
+    const bindSave = el=>{
+      el.addEventListener('input',()=>{
+        if(el.tagName==='TEXTAREA'){
+          el.classList.toggle('filled', el.value.trim().length>0);
+          updateCount(el);
+        }
+        debouncedSave();
+      });
+    };
+    document.querySelectorAll('textarea.memo[data-builtin="1"]').forEach(bindSave);
+    metaIds.forEach(id=>bindSave(document.getElementById(id)));
+
+    const pills = document.querySelectorAll('.nav-pill');
+    pills.forEach(p=>p.addEventListener('click',()=>{
+      pills.forEach(x=>x.classList.remove('active'));
+      p.classList.add('active');
+    }));
+    const cats = document.querySelectorAll('.cat');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          pills.forEach(p=>p.classList.toggle('active', p.dataset.cat===e.target.id));
+        }
+      });
+    },{rootMargin:'-40% 0px -50% 0px'});
+    cats.forEach(c=>io.observe(c));
+  });
+</script>
+
+</body>
+</html>
